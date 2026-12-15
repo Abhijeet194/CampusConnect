@@ -1,0 +1,153 @@
+.admin-page {
+    max-width: 1300px;
+    margin: auto;
+    padding: 35px;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.admin-header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.admin-header p {
+    color: #64748b;
+}
+
+.admin-header a,
+.admin-section > a {
+    text-decoration: none;
+    background: #1e3a8a;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 7px;
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.admin-stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.admin-stat-card h3 {
+    color: #1e40af;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.admin-stat-card p {
+    color: #64748b;
+}
+
+.admin-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.admin-section h2 {
+    margin-bottom: 20px;
+    font-size: 21px;
+}
+
+.admin-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-item:last-child {
+    border-bottom: none;
+}
+
+.admin-item h3 {
+    margin-bottom: 8px;
+}
+
+.admin-item p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.admin-item strong {
+    display: inline-block;
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+.admin-item select {
+    min-width: 140px;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.booking-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.booking-actions button {
+    border: none;
+    padding: 10px 14px;
+    border-radius: 7px;
+    color: white;
+    background: #15803d;
+}
+
+.booking-actions button:last-child {
+    background: #dc2626;
+}
+
+.booking-actions button:hover {
+    opacity: 0.85;
+}
+
+.admin-message {
+    background: #dcfce7;
+    color: #166534;
+    padding: 13px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 650px) {
+    .admin-page {
+        padding: 18px;
+    }
+
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .admin-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .booking-actions {
+        flex-wrap: wrap;
+    }
+}

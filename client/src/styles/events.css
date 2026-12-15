@@ -1,0 +1,144 @@
+.events-page {
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px;
+}
+
+.events-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.events-header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.events-header p {
+    color: #64748b;
+}
+
+.events-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.events-section h2 {
+    font-size: 21px;
+    margin-bottom: 20px;
+    color: #64748b;
+}
+
+.event-form {
+    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.event-form label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.event-form input,
+.event-form select,
+.event-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+}
+
+.event-form input:focus,
+.event-form select:focus,
+.event-form textarea:focus {
+    border-color: #2563eb;
+}
+
+.event-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.event-form button {
+    background: #1e40af;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 7px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.event-form button:hover {
+    background: #1e3a8a;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+}
+
+.event-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.event-category {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.event-card h3 {
+    margin: 14px 0 10px;
+    font-size: 19px;
+}
+
+.event-card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.event-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.event-message {
+    background: #dcfce7;
+    color: #166534;
+    padding: 13px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+    .events-page {
+        padding: 18px;
+    }
+
+    .events-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

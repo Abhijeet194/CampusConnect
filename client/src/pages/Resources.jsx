@@ -1,0 +1,244 @@
+import { useEffect, useState, useCallback } from "react";
+import { Link } from "react-router-dom";
+import "../styles/resources.css";
+
+function Resources() {
+    const [resources, setResources] = useState([]);
+    const [bookings, setBookings] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [message, setMessage] = useState("");
+
+    const [form, setForm] = useState({
+        resource_id: "",
+        booking_date: "",
+        start_time: "",
+        end_time: "",
+        purpose: ""
+    });
+
+    const token = sessionStorage.getItem("token");
+
+    const fetchData = useCallback(async () => {
+        try {
+            const [resourceResponse, bookingResponse] = await Promise.all([
+                fetch("http://localhost:5000/api/resources", {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }),
+                fetch("http://localhost:5000/api/resources/my", {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                })
+            ]);
+
+            const resourceData = await resourceResponse.json();
+            const bookingData = await bookingResponse.json();
+
+            if (!resourceResponse.ok || !bookingResponse.ok) {
+                throw new Error("Unable to load resource information.");
+            }
+
+            setResources(resourceData.resources || resourceData);
+            setBookings(bookingData.bookings || bookingData);
+        } catch (error) {
+            setMessage(error.message);
+        } finally {
+            setLoading(false);
+        }
+        }, [token]);
+
+    useEffect(() => {
+    fetchData();
+}, [fetchData]);
+    const handleChange = (e) => {
+        setForm({
+            ...form,
+            [e.target.name]: e.target.value
+        });
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setMessage("");
+
+        try {
+            const response = await fetch(
+                "http://localhost:5000/api/resources/book",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: JSON.stringify(form)
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Booking failed.");
+            }
+
+            setMessage("Booking request submitted successfully!");
+
+            setForm({
+                resource_id: "",
+                booking_date: "",
+                start_time: "",
+                end_time: "",
+                purpose: ""
+            });
+
+            fetchData();
+        } catch (error) {
+            setMessage(error.message);
+        }
+    };
+
+    if (loading) {
+        return <div className="resources-page">Loading resources...</div>;
+    }
+
+    return (
+        <div className="resources-page">
+            <header className="resources-header">
+                <div>
+                    <h1>Resource Booking</h1>
+                    <p>Book campus facilities for your academic activities.</p>
+                </div>
+
+                <Link to="/dashboard" className="back-link">
+                    Back to Dashboard
+                </Link>
+            </header>
+
+            {message && <div className="resource-message">{message}</div>}
+
+            <section className="resource-section">
+                <h2>Available Resources</h2>
+
+                <div className="resource-grid">
+                    {resources.map((resource) => (
+                        <div className="resource-card" key={resource.id}>
+                            <span className="resource-type">
+                                {resource.resource_type}
+                            </span>
+
+                            <h3>{resource.name}</h3>
+                            <p>{resource.description}</p>
+
+                            <div className="resource-details">
+                                <span>Location: {resource.location}</span>
+                                <span>Capacity: {resource.capacity}</span>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <section className="booking-section">
+                <h2>Request a Booking</h2>
+
+                <form onSubmit={handleSubmit} className="booking-form">
+                    <label>Select Resource</label>
+                    <select
+                        name="resource_id"
+                        value={form.resource_id}
+                        onChange={handleChange}
+                        required
+                    >
+                        <option value="">Choose a resource</option>
+
+                        {resources.map((resource) => (
+                            <option key={resource.id} value={resource.id}>
+                                {resource.name}
+                            </option>
+                        ))}
+                    </select>
+
+                    <label>Booking Date</label>
+                    <input
+                        type="date"
+                        name="booking_date"
+                        value={form.booking_date}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    <div className="time-fields">
+                        <div>
+                            <label>Start Time</label>
+                            <input
+                                type="time"
+                                name="start_time"
+                                value={form.start_time}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+
+                        <div>
+                            <label>End Time</label>
+                            <input
+                                type="time"
+                                name="end_time"
+                                value={form.end_time}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+                    </div>
+
+                    <label>Purpose</label>
+                    <textarea
+                        name="purpose"
+                        value={form.purpose}
+                        onChange={handleChange}
+                        placeholder="Why do you need this resource?"
+                        required
+                    />
+
+                    <button type="submit">Submit Booking Request</button>
+                </form>
+            </section>
+
+            <section className="my-bookings-section">
+                <h2>My Bookings</h2>
+
+                {bookings.length === 0 ? (
+                    <p>No bookings found.</p>
+                ) : (
+                    <div className="booking-list">
+                        {bookings.map((booking) => (
+                            <div className="booking-card" key={booking.id}>
+                                <div>
+                                    <h3>
+                                        {booking.resources?.name || "Campus Resource"}
+                                    </h3>
+                                    <p>Date: {booking.booking_date}</p>
+                                    <p>
+                                        Time: {booking.start_time} – {booking.end_time}
+                                    </p>
+                                    <p>Purpose: {booking.purpose}</p>
+                                </div>
+
+                                <span
+                                    className={`booking-status ${booking.status
+                                        .toLowerCase()
+                                        .replace(" ", "-")}`}
+                                >
+                                    {booking.status}
+                                </span>
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </section>
+        </div>
+    );
+}
+
+export default Resources;

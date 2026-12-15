@@ -1,0 +1,218 @@
+import { useEffect, useState, useCallback } from "react";
+import { Link } from "react-router-dom";
+import "../styles/events.css";
+
+function Events() {
+    const [events, setEvents] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [message, setMessage] = useState("");
+
+    const user = JSON.parse(sessionStorage.getItem("user") || "{}");
+    const token = sessionStorage.getItem("token");
+    const isAdmin = user.role === "admin";
+
+    const [form, setForm] = useState({
+        title: "",
+        description: "",
+        category: "",
+        event_date: "",
+        event_time: "",
+        location: ""
+    });
+
+    const fetchEvents = useCallback(async () => {
+        try {
+            const response = await fetch(
+                "http://localhost:5000/api/events",
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Unable to load events.");
+            }
+
+            setEvents(data.events || []);
+        } catch (error) {
+            setMessage(error.message);
+        } finally {
+            setLoading(false);
+        }
+    }, [token]);
+
+    useEffect(() => {
+    fetchEvents();
+}, [fetchEvents]);
+
+    const handleChange = (e) => {
+        setForm({
+            ...form,
+            [e.target.name]: e.target.value
+        });
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setMessage("");
+
+        try {
+            const response = await fetch(
+                "http://localhost:5000/api/events",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: JSON.stringify(form)
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Unable to create event.");
+            }
+
+            setMessage("Event created successfully!");
+
+            setForm({
+                title: "",
+                description: "",
+                category: "",
+                event_date: "",
+                event_time: "",
+                location: ""
+            });
+
+            await fetchEvents();
+        } catch (error) {
+            setMessage(error.message);
+        }
+    };
+
+    if (loading) {
+        return <div className="events-page">Loading events...</div>;
+    }
+
+    return (
+        <div className="events-page">
+            <header className="events-header">
+                <div>
+                    <h1>Campus Events</h1>
+                    <p>Discover upcoming activities and events on campus.</p>
+                </div>
+
+                <Link to="/dashboard" className="back-link">
+                    Back to Dashboard
+                </Link>
+            </header>
+
+            {message && <div className="event-message">{message}</div>}
+
+            {isAdmin && (
+                <section className="events-section">
+                    <h2>Create New Event</h2>
+
+                    <form className="event-form" onSubmit={handleSubmit}>
+                        <label>Event Title</label>
+                        <input
+                            name="title"
+                            value={form.title}
+                            onChange={handleChange}
+                            placeholder="Enter event title"
+                            required
+                        />
+
+                        <label>Description</label>
+                        <textarea
+                            name="description"
+                            value={form.description}
+                            onChange={handleChange}
+                            placeholder="Describe the event"
+                            required
+                        />
+
+                        <label>Category</label>
+                        <select
+                            name="category"
+                            value={form.category}
+                            onChange={handleChange}
+                            required
+                        >
+                            <option value="">Select category</option>
+                            {["Technical", "Cultural", "Sports", "Workshop", "Other"].map(category => (
+                                <option key={category} value={category}>
+                                    {category}
+                                </option>
+                            ))}
+                        </select>
+
+                        <label>Event Date</label>
+                        <input
+                            type="date"
+                            name="event_date"
+                            value={form.event_date}
+                            onChange={handleChange}
+                            required
+                        />
+
+                        <label>Event Time</label>
+                        <input
+                            type="time"
+                            name="event_time"
+                            value={form.event_time}
+                            onChange={handleChange}
+                            required
+                        />
+
+                        <label>Location</label>
+                        <input
+                            name="location"
+                            value={form.location}
+                            onChange={handleChange}
+                            placeholder="Enter event location"
+                            required
+                        />
+
+                        <button type="submit">Create Event</button>
+                    </form>
+                </section>
+            )}
+
+            <section className="events-section">
+                <h2>All Campus Events</h2>
+
+                {events.length === 0 ? (
+                    <p>No campus events available currently.</p>
+                ) : (
+                    <div className="events-grid">
+                        {events.map(event => (
+                            <article className="event-card" key={event.id}>
+                                <span className="event-category">
+                                    {event.category}
+                                </span>
+
+                                <h3>{event.title}</h3>
+                                <p>{event.description}</p>
+
+                                <div className="event-details">
+                                    <span>📅 {event.event_date}</span>
+                                    <span>🕒 {event.event_time}</span>
+                                    <span>📍 {event.location}</span>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                )}
+            </section>
+        </div>
+    );
+}
+
+export default Events;
