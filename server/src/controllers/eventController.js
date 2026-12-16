@@ -33,6 +33,39 @@ const getAllEvents = async (req, res) => {
     }
 };
 
+// Get events created by the logged-in user
+const getMyEvents = async (req, res) => {
+    try {
+        const { data, error } = await supabase
+            .from("events")
+            .select(`
+                id,
+                title,
+                description,
+                category,
+                event_date,
+                event_time,
+                location,
+                created_at
+            `)
+            .eq("organizer_id", req.user.id)
+            .order("event_date", { ascending: true });
+
+        if (error) {
+            throw error;
+        }
+
+        return res.status(200).json({
+            events: data
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message
+        });
+    }
+};
+
 // Create event (admin only)
 const createEvent = async (req, res) => {
     try {
@@ -129,5 +162,6 @@ const createEvent = async (req, res) => {
 
 module.exports = {
     getAllEvents,
+    getMyEvents,
     createEvent
 };

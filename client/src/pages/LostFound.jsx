@@ -13,7 +13,8 @@ function LostFound() {
         description: "",
         category: "",
         item_type: "Lost",
-        location: ""
+        location: "",
+        contact_phone: ""
     });
 
     const token = sessionStorage.getItem("token");
@@ -86,7 +87,8 @@ function LostFound() {
                 description: "",
                 category: "",
                 item_type: "Lost",
-                location: ""
+                location: "",
+                contact_phone: ""
             });
 
             await fetchItems();
@@ -94,6 +96,40 @@ function LostFound() {
             setMessage(error.message);
         }
     };
+
+    const handleDelete = async (id) => {
+    const confirmDelete = window.confirm(
+        "Are you sure you want to delete this report?"
+    );
+
+    if (!confirmDelete) return;
+
+    setMessage("");
+
+    try {
+        const response = await fetch(
+            `http://localhost:5000/api/lost-found/${id}`,
+            {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to delete report.");
+        }
+
+        setMessage("Report deleted successfully!");
+        await fetchItems();
+
+    } catch (error) {
+        setMessage(error.message);
+    }
+};
 
     if (loading) {
         return <div className="lost-found-page">Loading items...</div>;
@@ -173,6 +209,18 @@ function LostFound() {
                         required
                     />
 
+                    <label>Mobile Number</label>
+<input
+    type="tel"
+    name="contact_phone"
+    value={form.contact_phone}
+    onChange={handleChange}
+    placeholder="Enter your mobile number"
+    pattern="[+]?[0-9]{10,14}"
+    title="Enter a valid mobile number (10–14 digits)"
+    required
+/>
+
                     <button type="submit">Submit Report</button>
                 </form>
             </section>
@@ -199,6 +247,9 @@ function LostFound() {
                                     <span>
                                         Reported by: {item.users?.full_name || "Campus User"}
                                     </span>
+                                    <span>
+    Mobile Number: {item.contact_phone}
+</span>
                                 </div>
                             </div>
                         ))}
@@ -222,8 +273,16 @@ function LostFound() {
                                 </div>
 
                                 <span className={`item-status ${item.status.toLowerCase()}`}>
+                                    
                                     {item.status}
                                 </span>
+                                <button
+    type="button"
+    className="delete-report-btn"
+    onClick={() => handleDelete(item.id)}
+>
+    Delete
+</button>
                             </div>
                         ))}
                     </div>

@@ -4,12 +4,15 @@ import "../styles/events.css";
 
 function Events() {
     const [events, setEvents] = useState([]);
+    const [myEvents, setMyEvents] = useState([]);
     const [loading, setLoading] = useState(true);
     const [message, setMessage] = useState("");
 
     const user = JSON.parse(sessionStorage.getItem("user") || "{}");
     const token = sessionStorage.getItem("token");
     const isAdmin = user.role === "admin";
+    const isFaculty = user.role === "faculty";
+    const canCreateEvents = isAdmin || isFaculty;
 
     const [form, setForm] = useState({
         title: "",
@@ -45,9 +48,36 @@ function Events() {
         }
     }, [token]);
 
+    const fetchMyEvents = useCallback(async () => {
+    try {
+        const response = await fetch(
+            "http://localhost:5000/api/events/my",
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load your events.");
+        }
+
+        setMyEvents(data.events || []);
+    } catch (error) {
+        setMessage(error.message);
+    }
+}, [token]);
+
     useEffect(() => {
     fetchEvents();
-}, [fetchEvents]);
+
+    if (isFaculty) {
+        fetchMyEvents();
+    }
+}, [fetchEvents, fetchMyEvents, isFaculty]);
 
     const handleChange = (e) => {
         setForm({
@@ -91,6 +121,9 @@ function Events() {
             });
 
             await fetchEvents();
+            if (isFaculty) {
+    await fetchMyEvents();
+}
         } catch (error) {
             setMessage(error.message);
         }
@@ -115,7 +148,7 @@ function Events() {
 
             {message && <div className="event-message">{message}</div>}
 
-            {isAdmin && (
+            {canCreateEvents && (
                 <section className="events-section">
                     <h2>Create New Event</h2>
 
@@ -184,6 +217,35 @@ function Events() {
                     </form>
                 </section>
             )}
+
+            {isFaculty && (
+    <section className="events-section">
+        <h2>My Events</h2>
+
+        {myEvents.length === 0 ? (
+            <p>You haven't created any events yet.</p>
+        ) : (
+            <div className="events-grid">
+                {myEvents.map(event => (
+                    <article className="event-card" key={event.id}>
+                        <span className="event-category">
+                            {event.category}
+                        </span>
+
+                        <h3>{event.title}</h3>
+                        <p>{event.description}</p>
+
+                        <div className="event-details">
+                            <span>📅 {event.event_date}</span>
+                            <span>🕒 {event.event_time}</span>
+                            <span>📍 {event.location}</span>
+                        </div>
+                    </article>
+                ))}
+            </div>
+        )}
+    </section>
+)}
 
             <section className="events-section">
                 <h2>All Campus Events</h2>

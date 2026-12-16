@@ -8,15 +8,17 @@ const {
 
 const {
     getAllEvents,
-    createEvent
+    getMyEvents,
+    createEvent 
 } = require("../controllers/eventController");
 
 router.get("/", verifyToken, getAllEvents);
+router.get("/my", verifyToken, getMyEvents);
 
 router.post(
     "/",
     verifyToken,
-    authorizeRole("admin"),
+    authorizeRole("admin", "faculty"),
     createEvent
 );
 

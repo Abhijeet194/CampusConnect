@@ -170,9 +170,18 @@ function AdminDashboard() {
                     <div className="admin-item" key={booking.id}>
                         <div>
                             <h3>{booking.resources?.name}</h3>
-                            <p>Student: {booking.users?.full_name}</p>
+                            <p>
+    {booking.users?.role === "faculty" ? "Faculty" : "Student"}:{" "}
+    {booking.users?.full_name}
+</p>
                             <p>Date: {booking.booking_date}</p>
                             <p>Purpose: {booking.purpose}</p>
+                            <p>
+    Priority:{" "}
+    <strong className={booking.priority === "Priority" ? "priority-high" : "priority-normal"}>
+        {booking.priority}
+    </strong>
+</p>
                             <strong>Status: {booking.status}</strong>
                         </div>
 

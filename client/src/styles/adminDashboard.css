@@ -152,3 +152,11 @@
         flex-wrap: wrap;
     }
 }
+
+.priority-high {
+    color: red;
+}
+
+.priority-normal {
+    color: blue;
+}

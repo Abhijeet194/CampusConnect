@@ -145,7 +145,8 @@ const createBooking = async (req, res) => {
                 booking_date,
                 start_time,
                 end_time,
-                purpose: purpose.trim()
+                purpose: purpose.trim(),
+                priority: req.user.role === "faculty" ? "Priority" : "Normal"
             }])
             .select()
             .single();
@@ -218,10 +219,12 @@ const getAllBookings = async (req, res) => {
                 end_time,
                 purpose,
                 status,
+                priority,
                 created_at,
                 users (
                     full_name,
-                    email
+                    email,
+                    role
                 ),
                 resources (
                     name,
@@ -229,6 +232,7 @@ const getAllBookings = async (req, res) => {
                     location
                 )
             `)
+            .order("priority", { ascending: false })
             .order("created_at", { ascending: false });
 
         if (error) {
