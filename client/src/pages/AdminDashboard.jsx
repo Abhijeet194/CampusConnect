@@ -198,7 +198,7 @@ function AdminDashboard() {
             <section className="admin-section">
                 <h2>Campus Events</h2>
 
-                <p>Total events: {events.length}</p>
+                <p>Total events: {events.length}</p><br/>
 
                 <Link to="/events">Manage Events</Link>
             </section>

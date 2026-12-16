@@ -39,6 +39,18 @@
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
 }
 
+.resource-section h2 {
+    color: #475569
+}
+
+.booking-section h2 {
+    color: #475569
+}
+
+.my-bookings-section h2 {
+    color: #475569
+}
+
 .resources-page h2 {
     margin-bottom: 20px;
     font-size: 21px;

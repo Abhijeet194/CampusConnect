@@ -62,7 +62,7 @@
 .dashboard-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
+  gap: 30px;
 }
 
 .dashboard-card {
@@ -70,6 +70,7 @@
   padding: 25px;
   border-radius: 12px;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  width: 275px;
 }
 
 .dashboard-card h3 {
