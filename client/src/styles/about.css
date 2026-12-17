@@ -1,0 +1,72 @@
+
+.about-page {
+    flex: 1;
+    width: 100%;
+    background: #f1f5f9;
+    padding: 60px 6%;
+    box-sizing: border-box;
+}
+
+.about-hero {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 45px;
+}
+
+.about-hero h1 {
+    color: #172554;
+    font-size: 38px;
+    margin-bottom: 16px;
+}
+
+.about-hero p {
+    color: #475569;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about-card {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.about-card h2 {
+    color: #1e3a8a;
+    margin-bottom: 16px;
+    font-size: 21px;
+}
+
+.about-card p,
+.about-card li {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.about-card ul {
+    padding-left: 20px;
+}
+
+@media (max-width: 800px) {
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .about-page {
+        padding: 40px 5%;
+    }
+
+    .about-hero h1 {
+        font-size: 30px;
+    }
+}
