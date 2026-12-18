@@ -12,6 +12,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import About from "./pages/About";
+import Marketplace from "./pages/Marketplace";
 
 function App() {
   return (
@@ -99,6 +100,15 @@ function App() {
   element={
     <ProtectedRoute allowedRoles={["admin"]}>
       <AdminDashboard />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/marketplace"
+  element={
+    <ProtectedRoute>
+      <Marketplace />
     </ProtectedRoute>
   }
 />

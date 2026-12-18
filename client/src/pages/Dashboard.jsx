@@ -1,6 +1,7 @@
 import { useEffect } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import "../styles/dashboard.css";
+import Sidebar from "../components/Sidebar";
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -24,20 +25,7 @@ function Dashboard() {
   return (
     <div className="dashboard-layout">
 
-      <aside className="sidebar">
-        <h2>CampusConnect</h2>
-
-        <nav>
-          <NavLink to="/dashboard">Dashboard</NavLink>
-          <NavLink to="/complaints">Complaints</NavLink>
-          <NavLink to="/resources">Resource Booking</NavLink>
-          <NavLink to="/lost-found">Lost & Found</NavLink>
-          <NavLink to="/events">Campus Events</NavLink>
-          {user?.role === "admin" && (
-  <NavLink to="/admin">Admin Dashboard</NavLink>
-)}
-        </nav>
-      </aside>
+      <Sidebar />
 
       <main className="dashboard-main">
 

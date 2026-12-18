@@ -9,6 +9,8 @@ const complaintRoutes = require("./routes/complaintRoutes");
 const resourceRoutes = require("./routes/resourceRoutes");
 const lostFoundRoutes = require("./routes/lostFoundRoutes");
 const eventRoutes = require("./routes/eventRoutes");
+const marketplaceRoutes = require("./routes/marketplaceRoutes");
+const rentalRoutes = require("./routes/rentalRoutes");
 
 
 const app = express();
@@ -25,6 +27,8 @@ app.use("/api/complaints", complaintRoutes);
 app.use("/api/resources", resourceRoutes);
 app.use("/api/lost-found", lostFoundRoutes);
 app.use("/api/events", eventRoutes);
+app.use("/api/marketplace", marketplaceRoutes);
+app.use("/api/rentals", rentalRoutes);
 
 
 app.get("/test-db", verifyToken, authorizeRole("admin"), async (req, res, next) => {

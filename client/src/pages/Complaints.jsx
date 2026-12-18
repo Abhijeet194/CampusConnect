@@ -1,6 +1,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import "../styles/complaints.css";
+import Sidebar from "../components/Sidebar";
 
 function Complaints() {
     const [complaints, setComplaints] = useState([]);
@@ -80,77 +81,83 @@ function Complaints() {
     };
 
     return (
-        <div className="complaints-container">
-            <h1>Complaint Management</h1>
-            <p className="complaints-subtitle">
-                Submit and track your campus complaints.
-            </p>
+    <div className="dashboard-layout">
+        <Sidebar />
 
-            <div className="complaint-form-card">
-                <h2>Submit a Complaint</h2>
+        <main className="dashboard-main">
+            <div className="complaints-container">
+                <h1>Complaint Management</h1>
+                <p className="complaints-subtitle">
+                    Submit and track your campus complaints.
+                </p>
 
-                <form onSubmit={handleSubmit}>
-                    <label>Complaint Title</label>
-                    <input
-                        type="text"
-                        placeholder="Enter complaint title"
-                        value={title}
-                        onChange={(e) => setTitle(e.target.value)}
-                        required
-                        maxLength={150}
-                    />
+                <div className="complaint-form-card">
+                    <h2>Submit a Complaint</h2>
 
-                    <label>Description</label>
-                    <textarea
-                        placeholder="Describe your issue"
-                        value={description}
-                        onChange={(e) => setDescription(e.target.value)}
-                        required
-                    />
+                    <form onSubmit={handleSubmit}>
+                        <label>Complaint Title</label>
+                        <input
+                            type="text"
+                            placeholder="Enter complaint title"
+                            value={title}
+                            onChange={(e) => setTitle(e.target.value)}
+                            required
+                            maxLength={150}
+                        />
 
-                    <label>Category</label>
-                    <select
-                        value={category}
-                        onChange={(e) => setCategory(e.target.value)}
-                    >
-                        <option>Electricity</option>
-                        <option>Water</option>
-                        <option>Cleanliness</option>
-                        <option>Infrastructure</option>
-                        <option>Other</option>
-                    </select>
+                        <label>Description</label>
+                        <textarea
+                            placeholder="Describe your issue"
+                            value={description}
+                            onChange={(e) => setDescription(e.target.value)}
+                            required
+                        />
 
-                    <button type="submit" disabled={loading}>
-                        {loading ? "Submitting..." : "Submit Complaint"}
-                    </button>
-                </form>
+                        <label>Category</label>
+                        <select
+                            value={category}
+                            onChange={(e) => setCategory(e.target.value)}
+                        >
+                            <option>Electricity</option>
+                            <option>Water</option>
+                            <option>Cleanliness</option>
+                            <option>Infrastructure</option>
+                            <option>Other</option>
+                        </select>
 
-                {message && <p className="complaint-message">{message}</p>}
+                        <button type="submit" disabled={loading}>
+                            {loading ? "Submitting..." : "Submit Complaint"}
+                        </button>
+                    </form>
+
+                    {message && <p className="complaint-message">{message}</p>}
+                </div>
+
+                <div className="complaint-list">
+                    <h2>My Complaints</h2>
+
+                    {complaints.length === 0 ? (
+                        <p>No complaints submitted yet.</p>
+                    ) : (
+                        complaints.map((complaint) => (
+                            <div className="complaint-item" key={complaint.id}>
+                                <h3>{complaint.title}</h3>
+                                <p>{complaint.description}</p>
+                                <p>Category: {complaint.category}</p>
+                                <span className={`status ${complaint.status.toLowerCase().replace(" ", "-")}`}>
+                                    {complaint.status}
+                                </span>
+                                <small>
+                                    {new Date(complaint.created_at).toLocaleString()}
+                                </small>
+                            </div>
+                        ))
+                    )}
+                </div>
             </div>
-
-            <div className="complaint-list">
-                <h2>My Complaints</h2>
-
-                {complaints.length === 0 ? (
-                    <p>No complaints submitted yet.</p>
-                ) : (
-                    complaints.map((complaint) => (
-                        <div className="complaint-item" key={complaint.id}>
-                            <h3>{complaint.title}</h3>
-                            <p>{complaint.description}</p>
-                            <p>Category: {complaint.category}</p>
-                            <span className={`status ${complaint.status.toLowerCase().replace(" ", "-")}`}>
-                                {complaint.status}
-                            </span>
-                            <small>
-                                {new Date(complaint.created_at).toLocaleString()}
-                            </small>
-                        </div>
-                    ))
-                )}
-            </div>
-        </div>
-    );
+        </main>
+    </div>
+);
 }
 
 export default Complaints;

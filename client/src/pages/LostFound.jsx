@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import "../styles/lostFound.css";
+import Sidebar from "../components/Sidebar";
 
 function LostFound() {
     const [items, setItems] = useState([]);
@@ -132,164 +133,175 @@ function LostFound() {
 };
 
     if (loading) {
-        return <div className="lost-found-page">Loading items...</div>;
-    }
-
     return (
-        <div className="lost-found-page">
-            <header className="lost-found-header">
-                <div>
-                    <h1>Lost & Found</h1>
-                    <p>Report lost belongings and help others find their items.</p>
-                </div>
-
-                <Link to="/dashboard" className="back-link">
-                    Back to Dashboard
-                </Link>
-            </header>
-
-            {message && <div className="lost-found-message">{message}</div>}
-
-            <section className="lost-found-section">
-                <h2>Report an Item</h2>
-
-                <form onSubmit={handleSubmit} className="lost-found-form">
-                    <label>Item Name</label>
-                    <input
-                        type="text"
-                        name="item_name"
-                        value={form.item_name}
-                        onChange={handleChange}
-                        placeholder="Enter item name"
-                        required
-                    />
-
-                    <label>Description</label>
-                    <textarea
-                        name="description"
-                        value={form.description}
-                        onChange={handleChange}
-                        placeholder="Describe the item"
-                        required
-                    />
-
-                    <label>Category</label>
-                    <select
-                        name="category"
-                        value={form.category}
-                        onChange={handleChange}
-                        required
-                    >
-                        <option value="">Select category</option>
-                        <option value="Electronics">Electronics</option>
-                        <option value="Documents">Documents</option>
-                        <option value="Accessories">Accessories</option>
-                        <option value="Clothing">Clothing</option>
-                        <option value="Other">Other</option>
-                    </select>
-
-                    <label>Report Type</label>
-                    <select
-                        name="item_type"
-                        value={form.item_type}
-                        onChange={handleChange}
-                        required
-                    >
-                        <option value="Lost">I Lost This Item</option>
-                        <option value="Found">I Found This Item</option>
-                    </select>
-
-                    <label>Location</label>
-                    <input
-                        type="text"
-                        name="location"
-                        value={form.location}
-                        onChange={handleChange}
-                        placeholder="Where was it lost or found?"
-                        required
-                    />
-
-                    <label>Mobile Number</label>
-<input
-    type="tel"
-    name="contact_phone"
-    value={form.contact_phone}
-    onChange={handleChange}
-    placeholder="Enter your mobile number"
-    pattern="[+]?[0-9]{10,14}"
-    title="Enter a valid mobile number (10–14 digits)"
-    required
-/>
-
-                    <button type="submit">Submit Report</button>
-                </form>
-            </section>
-
-            <section className="lost-found-section">
-                <h2>Open Reports</h2>
-
-                {items.length === 0 ? (
-                    <p>No open reports available.</p>
-                ) : (
-                    <div className="lost-found-grid">
-                        {items.map((item) => (
-                            <div className="lost-found-card" key={item.id}>
-                                <span className={`item-type ${item.item_type.toLowerCase()}`}>
-                                    {item.item_type}
-                                </span>
-
-                                <h3>{item.item_name}</h3>
-                                <p>{item.description}</p>
-
-                                <div className="item-details">
-                                    <span>Category: {item.category}</span>
-                                    <span>Location: {item.location}</span>
-                                    <span>
-                                        Reported by: {item.users?.full_name || "Campus User"}
-                                    </span>
-                                    <span>
-    Mobile Number: {item.contact_phone}
-</span>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                )}
-            </section>
-
-            <section className="lost-found-section">
-                <h2>My Reports</h2>
-
-                {myItems.length === 0 ? (
-                    <p>You haven't reported any items yet.</p>
-                ) : (
-                    <div className="my-reports-list">
-                        {myItems.map((item) => (
-                            <div className="my-report-card" key={item.id}>
-                                <div>
-                                    <h3>{item.item_name}</h3>
-                                    <p>{item.item_type} · {item.category}</p>
-                                    <p>Location: {item.location}</p>
-                                </div>
-
-                                <span className={`item-status ${item.status.toLowerCase()}`}>
-                                    
-                                    {item.status}
-                                </span>
-                                <button
-    type="button"
-    className="delete-report-btn"
-    onClick={() => handleDelete(item.id)}
->
-    Delete
-</button>
-                            </div>
-                        ))}
-                    </div>
-                )}
-            </section>
+        <div className="dashboard-layout">
+            <Sidebar />
+            <main className="dashboard-main">
+                <div className="lost-found-page">Loading items...</div>
+            </main>
         </div>
     );
+}
+
+    return (
+    <div className="dashboard-layout">
+        <Sidebar />
+
+        <main className="dashboard-main">
+            <div className="lost-found-page">
+                <header className="lost-found-header">
+                    <div>
+                        <h1>Lost & Found</h1>
+                        <p>Report lost belongings and help others find their items.</p>
+                    </div>
+
+                    <Link to="/dashboard" className="back-link">
+                        Back to Dashboard
+                    </Link>
+                </header>
+
+                {message && <div className="lost-found-message">{message}</div>}
+
+                <section className="lost-found-section">
+                    <h2>Report an Item</h2>
+
+                    <form onSubmit={handleSubmit} className="lost-found-form">
+                        <label>Item Name</label>
+                        <input
+                            type="text"
+                            name="item_name"
+                            value={form.item_name}
+                            onChange={handleChange}
+                            placeholder="Enter item name"
+                            required
+                        />
+
+                        <label>Description</label>
+                        <textarea
+                            name="description"
+                            value={form.description}
+                            onChange={handleChange}
+                            placeholder="Describe the item"
+                            required
+                        />
+
+                        <label>Category</label>
+                        <select
+                            name="category"
+                            value={form.category}
+                            onChange={handleChange}
+                            required
+                        >
+                            <option value="">Select category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Documents">Documents</option>
+                            <option value="Accessories">Accessories</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <label>Report Type</label>
+                        <select
+                            name="item_type"
+                            value={form.item_type}
+                            onChange={handleChange}
+                            required
+                        >
+                            <option value="Lost">I Lost This Item</option>
+                            <option value="Found">I Found This Item</option>
+                        </select>
+
+                        <label>Location</label>
+                        <input
+                            type="text"
+                            name="location"
+                            value={form.location}
+                            onChange={handleChange}
+                            placeholder="Where was it lost or found?"
+                            required
+                        />
+
+                        <label>Mobile Number</label>
+                        <input
+                            type="tel"
+                            name="contact_phone"
+                            value={form.contact_phone}
+                            onChange={handleChange}
+                            placeholder="Enter your mobile number"
+                            pattern="[+]?[0-9]{10,14}"
+                            title="Enter a valid mobile number (10–14 digits)"
+                            required
+                        />
+
+                        <button type="submit">Submit Report</button>
+                    </form>
+                </section>
+
+                <section className="lost-found-section">
+                    <h2>Open Reports</h2>
+
+                    {items.length === 0 ? (
+                        <p>No open reports available.</p>
+                    ) : (
+                        <div className="lost-found-grid">
+                            {items.map((item) => (
+                                <div className="lost-found-card" key={item.id}>
+                                    <span className={`item-type ${item.item_type.toLowerCase()}`}>
+                                        {item.item_type}
+                                    </span>
+
+                                    <h3>{item.item_name}</h3>
+                                    <p>{item.description}</p>
+
+                                    <div className="item-details">
+                                        <span>Category: {item.category}</span>
+                                        <span>Location: {item.location}</span>
+                                        <span>
+                                            Reported by: {item.users?.full_name || "Campus User"}
+                                        </span>
+                                        <span>Mobile Number: {item.contact_phone}</span>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </section>
+
+                <section className="lost-found-section">
+                    <h2>My Reports</h2>
+
+                    {myItems.length === 0 ? (
+                        <p>You haven't reported any items yet.</p>
+                    ) : (
+                        <div className="my-reports-list">
+                            {myItems.map((item) => (
+                                <div className="my-report-card" key={item.id}>
+                                    <div>
+                                        <h3>{item.item_name}</h3>
+                                        <p>{item.item_type} · {item.category}</p>
+                                        <p>Location: {item.location}</p>
+                                    </div>
+
+                                    <span className={`item-status ${item.status.toLowerCase()}`}>
+                                        {item.status}
+                                    </span>
+
+                                    <button
+                                        type="button"
+                                        className="delete-report-btn"
+                                        onClick={() => handleDelete(item.id)}
+                                    >
+                                        Delete
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </section>
+            </div>
+        </main>
+    </div>
+);
 }
 
 export default LostFound;
