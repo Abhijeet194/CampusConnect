@@ -13,6 +13,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import About from "./pages/About";
 import Marketplace from "./pages/Marketplace";
+import MyListings from "./pages/MyListings";
 
 function App() {
   return (
@@ -27,6 +28,15 @@ function App() {
             <Login />
             <Footer />
         </>
+    }
+/>
+
+<Route
+    path="/my-listings"
+    element={
+        <ProtectedRoute>
+            <MyListings />
+        </ProtectedRoute>
     }
 />
 

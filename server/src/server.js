@@ -29,6 +29,7 @@ app.use("/api/lost-found", lostFoundRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/marketplace", marketplaceRoutes);
 app.use("/api/rentals", rentalRoutes);
+app.use("/api/purchases", require("./routes/purchaseRoutes"));
 
 
 app.get("/test-db", verifyToken, authorizeRole("admin"), async (req, res, next) => {

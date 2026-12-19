@@ -1,4 +1,3 @@
-
 const express = require("express");
 const upload = require("../middleware/uploadMiddleware");
 const { uploadMarketplaceImage } = require("../controllers/marketplaceImageController");

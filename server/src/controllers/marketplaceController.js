@@ -1,4 +1,3 @@
-
 const supabase = require("../config/supabase");
 
 // Create a marketplace listing (students only)
