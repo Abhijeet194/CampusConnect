@@ -123,6 +123,8 @@ const getAllListings = async (req, res) => {
     }
 };
 
+
+
 // Get listings created by logged-in student
 const getMyListings = async (req, res) => {
     try {
