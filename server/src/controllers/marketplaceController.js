@@ -343,6 +343,46 @@ if (existingListing.listing_type === "Sale" && rental_unit !== undefined) {
     }
 };
 
+// Resell a removed listing (owner only)
+const resellListing = async (req, res) => {
+    try {
+        if (req.user.role !== "student") {
+            return res.status(403).json({
+                message: "Only students can resell listings."
+            });
+        }
+
+        const { data, error } = await supabase
+            .from("marketplace_listings")
+            .update({ status: "Available" })
+            .eq("id", req.params.id)
+            .eq("seller_id", req.user.id)
+            .eq("status", "Removed")
+            .select()
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data) {
+            return res.status(404).json({
+                message: "Removed listing not found or not owned by you."
+            });
+        }
+
+        return res.status(200).json({
+            message: "Listing is available again.",
+            listing: data
+        });
+
+    } catch (error) {
+        console.error("Resell listing error:", error);
+
+        return res.status(500).json({
+            message: "Failed to resell listing."
+        });
+    }
+};
+
 // Remove a listing (owner only)
 const deleteListing = async (req, res) => {
     try {
@@ -398,6 +438,116 @@ if (activeRental) {
     }
 };
 
+// Permanently delete a removed listing (owner only)
+const permanentlyDeleteListing = async (req, res) => {
+    try {
+        if (req.user.role !== "student") {
+            return res.status(403).json({
+                message: "Only students can permanently delete listings."
+            });
+        }
+
+        // Verify listing ownership and status
+const { data: listing, error: listingError } = await supabase
+    .from("marketplace_listings")
+    .select("id, listing_type, status")
+    .eq("id", req.params.id)
+    .eq("seller_id", req.user.id)
+    .eq("status", "Removed")
+    .maybeSingle();
+
+if (listingError) throw listingError;
+
+if (!listing) {
+    return res.status(404).json({
+        message: "Removed listing not found or not owned by you."
+    });
+}
+
+        // Check purchase history
+        const { data: purchaseHistory, error: purchaseError } = await supabase
+            .from("purchase_requests")
+            .select("id")
+            .eq("listing_id", req.params.id)
+            .limit(1);
+
+        if (purchaseError) throw purchaseError;
+
+        if (purchaseHistory.length > 0) {
+            return res.status(400).json({
+                message: "Cannot permanently delete this listing because purchase history exists."
+            });
+        }
+
+        // Check rental history
+const { data: rentalHistory, error: rentalError } = await supabase
+    .from("rental_requests")
+    .select("id, status")
+    .eq("listing_id", req.params.id);
+
+if (rentalError) throw rentalError;
+
+// Allow deletion of Removed Rent listings only when all rental
+// requests are Cancelled. Preserve the rental history.
+if (rentalHistory.length > 0 && listing.listing_type === "Rent") {
+    // Only Pending and Approved requests should block deletion.
+const hasActiveRequest = rentalHistory.some(
+    (request) => ["Pending", "Approved"].includes(request.status)
+);
+
+if (hasActiveRequest) {
+    return res.status(400).json({
+        message: "Cannot delete this listing because an active rental request exists."
+    });
+}
+
+// Preserve historical records by detaching them from the listing.
+const { error: detachError } = await supabase
+    .from("rental_requests")
+    .update({ listing_id: null })
+    .eq("listing_id", req.params.id)
+    .in("status", ["Cancelled", "Rejected", "Returned"]);
+
+if (detachError) throw detachError;
+}
+
+if (rentalHistory.length > 0 && listing.listing_type !== "Rent") {
+    return res.status(400).json({
+        message: "Cannot permanently delete this listing because rental history exists."
+    });
+}
+
+        // Delete only Removed listings owned by the logged-in student
+        const { data, error } = await supabase
+            .from("marketplace_listings")
+            .delete()
+            .eq("id", req.params.id)
+            .eq("seller_id", req.user.id)
+            .eq("status", "Removed")
+            .select("id")
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data) {
+            return res.status(404).json({
+                message: "Removed listing not found or not owned by you."
+            });
+        }
+
+        return res.status(200).json({
+            message: "Listing permanently deleted."
+        });
+
+    } catch (error) {
+        console.error("Permanent delete listing error:", error);
+
+        return res.status(500).json({
+            message: "Failed to permanently delete listing."
+        });
+    }
+};
+
 
 module.exports = {
     createListing,
@@ -405,5 +555,7 @@ module.exports = {
     getMyListings,
     getListingById,
     updateListing,
-    deleteListing
+    deleteListing,
+    resellListing,
+    permanentlyDeleteListing
 };

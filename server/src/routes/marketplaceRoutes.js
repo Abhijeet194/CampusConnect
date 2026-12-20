@@ -11,7 +11,9 @@ const {
     getMyListings,
     getListingById,
     updateListing,
-    deleteListing
+    deleteListing,
+    resellListing,
+    permanentlyDeleteListing
 } = require("../controllers/marketplaceController");
 
 // Create a listing
@@ -31,6 +33,10 @@ router.put("/:id", verifyToken, updateListing);
 
 // Remove own listing
 router.delete("/:id", verifyToken, deleteListing);
+
+router.patch("/:id/resell", verifyToken, resellListing);
+
+router.delete("/:id/permanent", verifyToken, permanentlyDeleteListing);
 
 router.post(
     "/upload-image",

@@ -1036,14 +1036,30 @@ const handleCancelRentalRequest = async (requestId) => {
     <div className="request-actions">
         <button
             className="approve-btn"
-            onClick={() => handleRentalStatus(request.id, "Approved")}
+            onClick={() => {
+                const confirmed = window.confirm(
+                    "Are you sure you want to approve this rental request?"
+                );
+
+                if (confirmed) {
+                    handleRentalStatus(request.id, "Approved");
+                }
+            }}
         >
             Approve
         </button>
 
         <button
             className="reject-btn"
-            onClick={() => handleRentalStatus(request.id, "Rejected")}
+            onClick={() => {
+                const confirmed = window.confirm(
+                    "Are you sure you want to reject this rental request?"
+                );
+
+                if (confirmed) {
+                    handleRentalStatus(request.id, "Rejected");
+                }
+            }}
         >
             Reject
         </button>
@@ -1054,7 +1070,15 @@ const handleCancelRentalRequest = async (requestId) => {
     <div className="request-actions">
         <button
             className="approve-btn"
-            onClick={() => handleMarkReturned(request.id)}
+            onClick={() => {
+                const confirmed = window.confirm(
+                    "Are you sure you want to mark this item as returned?"
+                );
+
+                if (confirmed) {
+                    handleMarkReturned(request.id);
+                }
+            }}
         >
             Mark as Returned
         </button>

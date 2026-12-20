@@ -253,12 +253,14 @@ if (req.user.role !== "student") {
         const { data: request, error: fetchError } = await supabase
             .from("rental_requests")
             .select(`
-                id,
-                status,
-                marketplace_listings!inner (
-                    seller_id
-                )
-            `)
+    id,
+    status,
+    marketplace_listings!inner (
+        id,
+        seller_id,
+        status
+    )
+`)
             .eq("id", id)
             .maybeSingle();
 
@@ -308,6 +310,25 @@ if (req.user.role !== "student") {
                 message: error.message
             });
         }
+        // Mark listing as Rented after successful approval
+if (status === "Approved") {
+    const { data: updatedListing, error: listingError } = await supabase
+        .from("marketplace_listings")
+        .update({ status: "Rented" })
+        .eq("id", request.marketplace_listings.id)
+        .eq("seller_id", seller_id)
+        .eq("status", "Available")
+        .select("id")
+        .maybeSingle();
+
+    if (listingError) throw listingError;
+
+    if (!updatedListing) {
+        return res.status(409).json({
+            message: "Listing is no longer available for rent."
+        });
+    }
+}
 
         return res.status(200).json({
             message: `Rental request ${status.toLowerCase()} successfully.`,
@@ -337,12 +358,14 @@ if (req.user.role !== "student") {
         const { data: request, error: fetchError } = await supabase
             .from("rental_requests")
             .select(`
-                id,
-                status,
-                marketplace_listings!inner (
-                    seller_id
-                )
-            `)
+    id,
+    status,
+    marketplace_listings!inner (
+        id,
+        seller_id,
+        status
+    )
+`)
             .eq("id", id)
             .maybeSingle();
 
@@ -383,6 +406,23 @@ if (req.user.role !== "student") {
                 message: error.message
             });
         }
+        // Make listing available again after return
+const { data: updatedListing, error: listingError } = await supabase
+    .from("marketplace_listings")
+    .update({ status: "Available" })
+    .eq("id", request.marketplace_listings.id)
+    .eq("seller_id", seller_id)
+    .eq("status", "Rented")
+    .select("id")
+    .maybeSingle();
+
+if (listingError) throw listingError;
+
+if (!updatedListing) {
+    return res.status(409).json({
+        message: "Rental was marked returned, but the listing could not be made available."
+    });
+}
 
         return res.status(200).json({
             message: "Rental marked as returned successfully.",

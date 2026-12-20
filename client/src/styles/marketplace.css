@@ -650,3 +650,40 @@
 .marketplace-container .marketplace-grid {
     padding-left: 10px;
 }
+
+.listing-status-badge {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.listing-status-badge.available {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.listing-status-badge.sold {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.listing-status-badge.removed {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.listing-status-badge.rented {
+    background-color: #fef3c7;
+    color: #b45309;
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.listing-details button {
+    margin-right: 10px;
+    margin-top: 8px;
+}

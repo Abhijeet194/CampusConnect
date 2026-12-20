@@ -66,13 +66,97 @@ function MyListings() {
         }
 
         setMyListings((prev) =>
-            prev.filter((listing) => listing.id !== listingId)
-        );
+    prev.map((listing) =>
+        listing.id === listingId
+            ? { ...listing, status: "Removed" }
+            : listing
+    )
+);
 
         alert(data.message || "Listing removed successfully.");
 
     } catch (err) {
         alert(err.message);
+    }
+};
+
+const handleResellListing = async (listingId) => {
+    const confirmed = window.confirm(
+        "Are you sure you want to make this listing available again?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+        const token = sessionStorage.getItem("token");
+
+        const response = await fetch(
+            `http://localhost:5000/api/marketplace/${listingId}/resell`,
+            {
+                method: "PATCH",
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Failed to resell listing.");
+        }
+
+        setMyListings((previousListings) =>
+            previousListings.map((listing) =>
+                listing.id === listingId
+                    ? { ...listing, status: "Available" }
+                    : listing
+            )
+        );
+
+        alert("Listing is available again!");
+
+    } catch (error) {
+        alert(error.message);
+    }
+};
+
+const handlePermanentDelete = async (listingId) => {
+    const confirmed = window.confirm(
+        "Are you sure you want to permanently delete this listing? This action cannot be undone."
+    );
+
+    if (!confirmed) return;
+
+    try {
+        const token = sessionStorage.getItem("token");
+
+        const response = await fetch(
+            `http://localhost:5000/api/marketplace/${listingId}/permanent`,
+            {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Failed to delete listing.");
+        }
+
+        setMyListings((previousListings) =>
+            previousListings.filter(
+                (listing) => listing.id !== listingId
+            )
+        );
+
+        alert("Listing permanently deleted!");
+
+    } catch (error) {
+        alert(error.message);
     }
 };
 
@@ -109,20 +193,44 @@ function MyListings() {
                             <p>Type: {listing.listing_type}</p>
                             <h2>₹{listing.price}</h2>
                             <p>Category: {listing.category}</p>
-                            <p>Status: {listing.status}</p>
+                        <p>
+        Status:{" "}
+        <span className={`listing-status-badge ${listing.status.toLowerCase()}`}>
+            {listing.status}
+        </span>
+</p>
                             <p>
                                 Posted: {new Date(
                                     listing.created_at
                                 ).toLocaleDateString()}
                             </p>
                             {listing.status === "Available" && (
-                        <button
-                            className="reject-btn"
-                            onClick={() => handleRemoveListing(listing.id)}
-                        >
-                            Remove Listing
-                        </button>
+    <button
+        className="reject-btn"
+        onClick={() => handleRemoveListing(listing.id)}
+    >
+        Remove Listing
+    </button>
 )}
+
+{listing.status === "Removed" && (
+    <>
+        <button
+            className="approve-btn"
+            onClick={() => handleResellListing(listing.id)}
+        >
+            Resell
+        </button>
+
+        <button
+            className="reject-btn"
+            onClick={() => handlePermanentDelete(listing.id)}
+        >
+            Delete Permanently
+        </button>
+    </>
+)}
+
                         </div>
                     </div>
                 ))}
