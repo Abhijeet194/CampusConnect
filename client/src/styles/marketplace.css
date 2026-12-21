@@ -586,6 +586,7 @@
 .approve-btn {
     background: #16a34a;
     color: white;
+    margin-right: 5px;
 }
 
 .approve-btn:hover {

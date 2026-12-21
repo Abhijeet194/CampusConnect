@@ -175,6 +175,12 @@ const handlePermanentDelete = async (listingId) => {
 >
     Incoming Purchase Requests
 </button>
+<button
+    className="approve-btn"
+    onClick={() => navigate("/incoming-rental-requests")}
+>
+    Incoming Rental Requests
+</button>
 
             {loading && <p>Loading your listings...</p>}
 

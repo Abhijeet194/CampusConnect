@@ -14,7 +14,6 @@ function Marketplace() {
     const [myListingsLoading, setMyListingsLoading] = useState(false);
     const [myListingsError, setMyListingsError] = useState("");
     const navigate = useNavigate();
-    const [incomingRequests, setIncomingRequests] = useState([]);
     const [myRentalRequests, setMyRentalRequests] = useState([]);
     const [myPurchaseRequests, setMyPurchaseRequests] = useState([]);
     
@@ -25,11 +24,8 @@ function Marketplace() {
 
     const [purchaseRequestsLoading, setPurchaseRequestsLoading] = useState(false);
     const [purchaseRequestsError, setPurchaseRequestsError] = useState("");
-    const [incomingPurchaseError, setIncomingPurchaseError] = useState("");
     const [myRequestsLoading, setMyRequestsLoading] = useState(false);
     const [myRequestsError, setMyRequestsError] = useState("");
-    const [requestsLoading, setRequestsLoading] = useState(false);
-    const [requestError, setRequestError] = useState("");
     const [selectedListing, setSelectedListing] = useState(null);
     const [rentalStartDate, setRentalStartDate] = useState("");
     const [rentalEndDate, setRentalEndDate] = useState("");
@@ -122,43 +118,6 @@ useEffect(() => {
 }, []);
 
 useEffect(() => {
-    const fetchIncomingRequests = async () => {
-        if (user?.role !== "student") return;
-
-        setRequestsLoading(true);
-        setRequestError("");
-
-        try {
-            const token = sessionStorage.getItem("token");
-
-            const response = await fetch(
-                "http://localhost:5000/api/rentals/incoming",
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Failed to load rental requests.");
-            }
-
-            setIncomingRequests(data.requests || []);
-
-        } catch (err) {
-            setRequestError(err.message);
-        } finally {
-            setRequestsLoading(false);
-        }
-    };
-
-    fetchIncomingRequests();
-}, []);
-
-useEffect(() => {
     const fetchMyRentalRequests = async () => {
         if (user?.role !== "student") return;
 
@@ -233,46 +192,6 @@ useEffect(() => {
 
     fetchMyPurchaseRequests();
 }, []);
-
-useEffect(() => {
-    const fetchIncomingPurchaseRequests = async () => {
-        if (user?.role !== "student") return;
-
-        setIncomingPurchaseLoading(true);
-        setIncomingPurchaseError("");
-
-        try {
-            const token = sessionStorage.getItem("token");
-
-            const response = await fetch(
-                "http://localhost:5000/api/purchases/incoming",
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(
-                    data.message || "Failed to load incoming purchase requests."
-                );
-            }
-
-            setIncomingPurchaseRequests(data.requests || []);
-
-        } catch (err) {
-            setIncomingPurchaseError(err.message);
-        } finally {
-            setIncomingPurchaseLoading(false);
-        }
-    };
-
-    fetchIncomingPurchaseRequests();
-}, []);
-
 
 const handleCreateListing = async (e) => {
     e.preventDefault();
@@ -534,108 +453,6 @@ const handlePurchaseRequest = async (e) => {
     }
 };
 
-
-const handleRentalStatus = async (requestId, status) => {
-    try {
-        const token = sessionStorage.getItem("token");
-
-        const response = await fetch(
-            `http://localhost:5000/api/rentals/${requestId}/status`,
-            {
-                method: "PATCH",
-                headers: {
-                    "Content-Type": "application/json",
-                    Authorization: `Bearer ${token}`
-                },
-                body: JSON.stringify({ status })
-            }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.message || "Failed to update rental request.");
-        }
-
-        setIncomingRequests((prev) =>
-            prev.map((request) =>
-                request.id === requestId
-                    ? { ...request, status }
-                    : request
-            )
-        );
-
-        alert(data.message || `Request ${status.toLowerCase()} successfully.`);
-
-    } catch (err) {
-        alert(err.message);
-    }
-};
-
-const handlePurchaseStatus = async (requestId, status) => {
-    try {
-        const token = sessionStorage.getItem("token");
-
-        const response = await fetch(
-            `http://localhost:5000/api/purchases/${requestId}/status`,
-            {
-                method: "PATCH",
-                headers: {
-                    "Content-Type": "application/json",
-                    Authorization: `Bearer ${token}`
-                },
-                body: JSON.stringify({ status })
-            }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.message || "Failed to update purchase request.");
-        }
-
-        // Refresh incoming purchase requests
-        const requestsResponse = await fetch(
-            "http://localhost:5000/api/purchases/incoming",
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
-            }
-        );
-
-        const requestsData = await requestsResponse.json();
-
-        if (!requestsResponse.ok) {
-            throw new Error("Status updated, but refreshing requests failed.");
-        }
-
-        setIncomingPurchaseRequests(requestsData.requests || []);
-
-        // Refresh marketplace listings
-        const listingsResponse = await fetch(
-            "http://localhost:5000/api/marketplace",
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
-            }
-        );
-
-        const listingsData = await listingsResponse.json();
-
-        if (listingsResponse.ok) {
-            setListings(listingsData.listings || []);
-        }
-
-        alert(data.message || `Purchase request ${status.toLowerCase()} successfully.`);
-
-    } catch (err) {
-        alert(err.message);
-    }
-};
-
-
 const handleCancelPurchaseRequest = async (requestId) => {
     if (!window.confirm("Are you sure you want to cancel this purchase request?")) {
         return;
@@ -717,43 +534,6 @@ const handleRemoveListing = async (listingId) => {
         setSelectedListing(null);
 
         alert(data.message || "Listing removed successfully.");
-
-    } catch (err) {
-        alert(err.message);
-    }
-};
-
-
-
-const handleMarkReturned = async (requestId) => {
-    try {
-        const token = sessionStorage.getItem("token");
-
-        const response = await fetch(
-            `http://localhost:5000/api/rentals/${requestId}/return`,
-            {
-                method: "PATCH",
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
-            }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.message || "Failed to mark rental as returned.");
-        }
-
-        setIncomingRequests((prev) =>
-            prev.map((request) =>
-                request.id === requestId
-                    ? { ...request, status: "Returned" }
-                    : request
-            )
-        );
-
-        alert(data.message || "Item marked as returned successfully.");
 
     } catch (err) {
         alert(err.message);
@@ -986,109 +766,6 @@ const handleCancelRentalRequest = async (requestId) => {
     </section>
 )}
         
-{user?.role === "student" && (
-    <section className="incoming-requests-section">
-        <div className="requests-heading">
-            <div>
-                <h2>Incoming Rental Requests</h2>
-                <p>Manage requests from other students.</p>
-            </div>
-            <span className="request-count">
-                {incomingRequests.filter(r => r.status === "Pending").length} Pending
-            </span>
-        </div>
-
-        {requestsLoading && <p>Loading rental requests...</p>}
-        {requestError && <p className="error-message">{requestError}</p>}
-
-        {!requestsLoading && !requestError && incomingRequests.length === 0 && (
-            <p className="empty-requests">No incoming rental requests.</p>
-        )}
-
-        <div className="incoming-requests-list">
-            {incomingRequests.map((request) => (
-                <div className="incoming-request-card" key={request.id}>
-                    <div className="request-card-top">
-                        <h3>{request.marketplace_listings?.title || "Rental Item"}</h3>
-                        <span className={`request-status ${request.status.toLowerCase()}`}>
-                            {request.status}
-                        </span>
-                    </div>
-
-                    <p className="request-renter">
-                        Requested by: <strong>{request.users?.full_name || "Student"}</strong>
-                    </p>
-
-                    <div className="request-details">
-                        <p>
-                            <strong>Rental Period</strong>
-                            <span>{request.start_date} to {request.end_date}</span>
-                        </p>
-
-                        <p>
-                            <strong>Message</strong>
-                            <span>{request.message || "No message provided"}</span>
-                        </p>
-                    </div>
-
-                    {request.status === "Pending" && (
-    <div className="request-actions">
-        <button
-            className="approve-btn"
-            onClick={() => {
-                const confirmed = window.confirm(
-                    "Are you sure you want to approve this rental request?"
-                );
-
-                if (confirmed) {
-                    handleRentalStatus(request.id, "Approved");
-                }
-            }}
-        >
-            Approve
-        </button>
-
-        <button
-            className="reject-btn"
-            onClick={() => {
-                const confirmed = window.confirm(
-                    "Are you sure you want to reject this rental request?"
-                );
-
-                if (confirmed) {
-                    handleRentalStatus(request.id, "Rejected");
-                }
-            }}
-        >
-            Reject
-        </button>
-    </div>
-)}
-
-{request.status === "Approved" && (
-    <div className="request-actions">
-        <button
-            className="approve-btn"
-            onClick={() => {
-                const confirmed = window.confirm(
-                    "Are you sure you want to mark this item as returned?"
-                );
-
-                if (confirmed) {
-                    handleMarkReturned(request.id);
-                }
-            }}
-        >
-            Mark as Returned
-        </button>
-    </div>
-)}
-                </div>
-            ))}
-        </div>
-    </section>
-)}
-
         <h2>Explore Listings</h2>
         <p>Find useful items available on your campus.</p>
     </div>

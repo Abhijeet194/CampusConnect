@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import "../styles/incomingPurchaseRequests.css";
+import { useNavigate } from "react-router-dom";
 
 function IncomingPurchaseRequests() {
+    const navigate = useNavigate();
     const [requests, setRequests] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -94,6 +96,9 @@ function IncomingPurchaseRequests() {
 
     return (
     <div className="incoming-requests-page">
+        <button onClick={() => navigate("/my-listings")}>
+    ← Back to My Listings
+</button>
         <h2>Incoming Purchase Requests</h2>
 
         {loading && <p>Loading purchase requests...</p>}
