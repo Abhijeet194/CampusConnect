@@ -167,7 +167,14 @@ const handlePermanentDelete = async (listingId) => {
             </button>
 
             <h1>My Listings</h1>
-            <p>Manage the items you have posted on CampusConnect.</p>
+<p>Manage the items you have posted on CampusConnect.</p>
+
+<button
+    className="approve-btn"
+    onClick={() => navigate("/incoming-purchase-requests")}
+>
+    Incoming Purchase Requests
+</button>
 
             {loading && <p>Loading your listings...</p>}
 

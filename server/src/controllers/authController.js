@@ -2,24 +2,33 @@ const supabase = require("../config/supabase");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
+
 const register = async (req, res) => {
     try {
-        const { full_name, email, password, role } = req.body || {};
+        const {
+            full_name,
+            email,
+            mobile_number,
+            password,
+            role
+        } = req.body || {};
 
         // Validate required fields
         if (
-    typeof full_name !== "string" ||
-    typeof email !== "string" ||
-    typeof password !== "string" ||
-    typeof role !== "string" ||
-    !full_name.trim() ||
-    !email.trim() ||
-    !password
-) {
-    return res.status(400).json({
-        message: "All fields are required"
-    });
-}
+            typeof full_name !== "string" ||
+            typeof email !== "string" ||
+            typeof mobile_number !== "string" ||
+            typeof password !== "string" ||
+            typeof role !== "string" ||
+            !full_name.trim() ||
+            !email.trim() ||
+            !password ||
+            !/^[6-9]\d{9}$/.test(mobile_number)
+        ) {
+            return res.status(400).json({
+                message: "All fields are required. Enter a valid 10-digit Indian mobile number."
+            });
+        }
 
         // Only student and faculty registration allowed
         if (!["student", "faculty"].includes(role)) {
@@ -43,24 +52,25 @@ const register = async (req, res) => {
             .insert([{
                 full_name: full_name.trim(),
                 email: email.trim().toLowerCase(),
+                mobile_number,
                 password_hash,
                 role
             }])
-            .select("id, full_name, email, role")
+            .select("id, full_name, email, mobile_number, role")
             .single();
 
         if (error) {
             if (error.code === "23505") {
                 return res.status(409).json({
-                    message: "Email already registered"
+                    message: "Email or mobile number already registered"
                 });
             }
 
             console.error("Registration database error:", error);
 
-return res.status(500).json({
-    message: "Registration failed. Please try again later."
-});
+            return res.status(500).json({
+                message: "Registration failed. Please try again later."
+            });
         }
 
         // Generate JWT
@@ -77,13 +87,14 @@ return res.status(500).json({
         });
 
     } catch (error) {
-    console.error("Registration error:", error);
+        console.error("Registration error:", error);
 
-    res.status(500).json({
-        message: "Server error. Please try again later."
-    });
-}
+        res.status(500).json({
+            message: "Server error. Please try again later."
+        });
+    }
 };
+
 
 const login = async (req, res) => {
     try {

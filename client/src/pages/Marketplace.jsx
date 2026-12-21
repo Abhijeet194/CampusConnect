@@ -17,14 +17,13 @@ function Marketplace() {
     const [incomingRequests, setIncomingRequests] = useState([]);
     const [myRentalRequests, setMyRentalRequests] = useState([]);
     const [myPurchaseRequests, setMyPurchaseRequests] = useState([]);
-    const [incomingPurchaseRequests, setIncomingPurchaseRequests] = useState([]);
+    
 
     const [purchaseMessage, setPurchaseMessage] = useState("");
     const [purchaseSubmitting, setPurchaseSubmitting] = useState(false);
     const [purchaseError, setPurchaseError] = useState("");
 
     const [purchaseRequestsLoading, setPurchaseRequestsLoading] = useState(false);
-    const [incomingPurchaseLoading, setIncomingPurchaseLoading] = useState(false);
     const [purchaseRequestsError, setPurchaseRequestsError] = useState("");
     const [incomingPurchaseError, setIncomingPurchaseError] = useState("");
     const [myRequestsLoading, setMyRequestsLoading] = useState(false);
@@ -1084,85 +1083,6 @@ const handleCancelRentalRequest = async (requestId) => {
         </button>
     </div>
 )}
-                </div>
-            ))}
-        </div>
-    </section>
-)}
-
-
-{user?.role === "student" && (
-    <section className="incoming-requests-section">
-        <div className="requests-heading">
-            <div>
-                <h2>Incoming Purchase Requests</h2>
-                <p>Manage requests from students interested in buying your items.</p>
-            </div>
-
-            <span className="request-count">
-                {incomingPurchaseRequests.filter(r => r.status === "Pending").length} Pending
-            </span>
-        </div>
-
-        {incomingPurchaseLoading && <p>Loading purchase requests...</p>}
-
-        {incomingPurchaseError && (
-            <p className="error-message">{incomingPurchaseError}</p>
-        )}
-
-        {!incomingPurchaseLoading && !incomingPurchaseError &&
-            incomingPurchaseRequests.length === 0 && (
-                <p className="empty-requests">
-                    No incoming purchase requests.
-                </p>
-            )}
-
-        <div className="incoming-requests-list">
-            {incomingPurchaseRequests.map((request) => (
-                <div className="incoming-request-card" key={request.id}>
-                    <div className="request-card-top">
-                        <h3>
-                            {request.marketplace_listings?.title || "Purchase Item"}
-                        </h3>
-
-                        <span className={`request-status ${request.status.toLowerCase()}`}>
-                            {request.status}
-                        </span>
-                    </div>
-
-                    <p className="request-renter">
-                        Requested by: <strong>{request.users?.full_name || "Student"}</strong>
-                    </p>
-
-                    <div className="request-details">
-                        <p>
-                            <strong>Price</strong>
-                            <span>₹{request.marketplace_listings?.price ?? "N/A"}</span>
-                        </p>
-
-                        <p>
-                            <strong>Message</strong>
-                            <span>{request.message || "No message provided"}</span>
-                        </p>
-                    </div>
-
-                    {request.status === "Pending" && (
-                        <div className="request-actions">
-                            <button
-                                className="approve-btn"
-                                onClick={() => handlePurchaseStatus(request.id, "Approved")}
-                            >
-                                Approve
-                            </button>
-
-                            <button
-                                className="reject-btn"
-                                onClick={() => handlePurchaseStatus(request.id, "Rejected")}
-                            >
-                                Reject
-                            </button>
-                        </div>
-                    )}
                 </div>
             ))}
         </div>

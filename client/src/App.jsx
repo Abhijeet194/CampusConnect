@@ -14,6 +14,7 @@ import Footer from "./components/Footer";
 import About from "./pages/About";
 import Marketplace from "./pages/Marketplace";
 import MyListings from "./pages/MyListings";
+import IncomingPurchaseRequests from "./pages/IncomingPurchaseRequests";
 
 function App() {
   return (
@@ -36,6 +37,15 @@ function App() {
     element={
         <ProtectedRoute>
             <MyListings />
+        </ProtectedRoute>
+    }
+/>
+
+<Route
+    path="/incoming-purchase-requests"
+    element={
+        <ProtectedRoute>
+            <IncomingPurchaseRequests />
         </ProtectedRoute>
     }
 />

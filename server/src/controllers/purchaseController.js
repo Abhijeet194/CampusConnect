@@ -135,10 +135,15 @@ const getIncomingPurchaseRequests = async (req, res) => {
         const { data, error } = await supabase
             .from("purchase_requests")
             .select(`
-                *,
-                marketplace_listings(title, price, image_url),
-                users!purchase_requests_buyer_id_fkey(full_name)
-            `)
+    *,
+    marketplace_listings(title, price, image_url, listing_type),
+    users!purchase_requests_buyer_id_fkey(
+    id,
+    full_name,
+    email,
+    mobile_number
+)
+`)
             .eq("seller_id", req.user.id)
             .order("created_at", { ascending: false });
 

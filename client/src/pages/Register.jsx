@@ -5,6 +5,7 @@ import "../styles/auth.css";
 function Register() {
   const [full_name, setFullName] = useState("");
   const [email, setEmail] = useState("");
+  const [mobile_number, setMobileNumber] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState("student");
   const [message, setMessage] = useState("");
@@ -16,6 +17,11 @@ function Register() {
     e.preventDefault();
     setMessage("");
     setLoading(true);
+    if (!/^[6-9]\d{9}$/.test(mobile_number)) {
+  setMessage("Enter a valid 10-digit Indian mobile number.");
+  setLoading(false);
+  return;
+}
 
     try {
       const response = await fetch(
@@ -28,6 +34,7 @@ function Register() {
           body: JSON.stringify({
             full_name,
             email,
+            mobile_number,
             password,
             role,
           }),
@@ -73,6 +80,18 @@ function Register() {
           placeholder="Email Address"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          required
+        />
+
+        <input
+          type="tel"
+          placeholder="10-digit Mobile Number"
+          value={mobile_number}
+          onChange={(e) =>
+            setMobileNumber(e.target.value.replace(/\D/g, "").slice(0, 10))
+          }
+          maxLength={10}
+          pattern="[6-9][0-9]{9}"
           required
         />
 
