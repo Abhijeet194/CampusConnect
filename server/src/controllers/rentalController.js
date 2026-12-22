@@ -204,11 +204,14 @@ if (req.user.role !== "student") {
                     title,
                     price,
                     rental_unit,
-                    seller_id
+                    seller_id,
+                    image_url
                 ),
                 users!rental_requests_renter_id_fkey (
-                    full_name
-                )
+    full_name,
+    email,
+    mobile_number
+)
             `)
             .eq("marketplace_listings.seller_id", seller_id)
             .order("created_at", { ascending: false });

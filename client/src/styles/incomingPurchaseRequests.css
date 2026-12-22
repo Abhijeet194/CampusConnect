@@ -19,11 +19,12 @@
 }
 
 .incoming-request-card {
-    background: #ffffff;
+    background: white;
     border: 1px solid #e2e8f0;
     border-radius: 14px;
-    padding: 22px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    padding: 0;
+    box-shadow: none;
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
@@ -139,4 +140,43 @@
     border-radius: 10px;
     margin-bottom: 15px;
     background: #f1f5f9;
+}
+
+.marketplace-container .incoming-requests-list {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 320px));
+    justify-content: start;
+    gap: 18px;
+}
+
+.incoming-request-card {
+    padding: 16px;
+}
+
+.incoming-request-card .listing-image {
+    height: 160px;
+    margin-bottom: 10px;
+}
+
+.incoming-request-card .request-card-top {
+    margin-bottom: 8px;
+}
+
+.incoming-request-card .request-renter {
+    margin-bottom: 10px;
+}
+
+.incoming-request-card .request-details {
+    padding-top: 8px;
+}
+
+.incoming-request-card .request-details p {
+    margin-bottom: 8px;
+}
+
+.incoming-request-card .listing-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 0;
+    margin: 0;
 }

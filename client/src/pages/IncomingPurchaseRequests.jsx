@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "../styles/incomingPurchaseRequests.css";
+import "../styles/marketplace.css";
 import { useNavigate } from "react-router-dom";
 
 function IncomingPurchaseRequests() {
@@ -95,11 +96,21 @@ function IncomingPurchaseRequests() {
 }, []);
 
     return (
-    <div className="incoming-requests-page">
+    <div className="marketplace-container">
         <button onClick={() => navigate("/my-listings")}>
     ← Back to My Listings
 </button>
-        <h2>Incoming Purchase Requests</h2>
+        <h1>Incoming Purchase Requests</h1>
+<p>Manage purchase requests from other students.</p>
+
+<div className="requests-heading">
+    <h2>Purchase Requests</h2>
+    <span className="request-count">
+        {requests.filter(
+            (request) => request.status === "Pending"
+        ).length} Pending
+    </span>
+</div>
 
         {loading && <p>Loading purchase requests...</p>}
 
@@ -109,59 +120,70 @@ function IncomingPurchaseRequests() {
             <p>No purchase requests received yet.</p>
         )}
 
-        <div className="incoming-requests-grid">
+        <div className="incoming-requests-list">
             {requests.map((request) => (
                 <div className="incoming-request-card" key={request.id}>
     {request.marketplace_listings?.image_url && (
         <img
             src={request.marketplace_listings.image_url}
             alt={request.marketplace_listings.title || "Item"}
-            className="incoming-request-image"
+            className="listing-image"
         />
     )}
 
-    <h3>
-        {request.marketplace_listings?.title || "Item"}
-    </h3>
+    <div className="request-card-top">
+        <h3>
+            {request.marketplace_listings?.title || "Item"}
+        </h3>
 
-                   <p className="incoming-request-price">
-    ₹{request.marketplace_listings?.price ?? "N/A"}
-</p>
-
-                    <p><strong>Buyer:</strong> {request.users?.full_name || "Unknown"}</p>
-<p><strong>Email:</strong> {request.users?.email || "Not available"}</p>
-<p>
-    <strong>Mobile:</strong>{" "}
-    {request.users?.mobile_number || "Not available"}
-</p>
-<p><strong>Message:</strong> {request.message || "No message"}</p>
-
-                    <p>
-    Status:{" "}
-    <span className={`incoming-request-status ${request.status.toLowerCase()}`}>
-        {request.status}
-    </span>
-</p>
-
-{request.status === "Pending" && (
-    <div className="incoming-request-actions">
-        <button
-            className="approve-btn"
-            onClick={() => handleRequestStatus(request.id, "Approved")}
-        >
-            Approve
-        </button>
-
-        <button
-            className="reject-btn"
-            onClick={() => handleRequestStatus(request.id, "Rejected")}
-        >
-            Reject
-        </button>
+        <span className={`request-status ${request.status.toLowerCase()}`}>
+            {request.status}
+        </span>
     </div>
-)}
 
-                </div>
+    <p className="incoming-request-price">
+        ₹{request.marketplace_listings?.price ?? "N/A"}
+    </p>
+
+    <p className="request-renter">
+        Buyer: <strong>{request.users?.full_name || "Unknown"}</strong>
+    </p>
+
+    <div className="request-details">
+        <p>
+            <strong>Email</strong>
+            <span>{request.users?.email || "Not available"}</span>
+        </p>
+
+        <p>
+            <strong>Mobile</strong>
+            <span>{request.users?.mobile_number || "Not available"}</span>
+        </p>
+
+        <p>
+            <strong>Message</strong>
+            <span>{request.message || "No message"}</span>
+        </p>
+    </div>
+
+    {request.status === "Pending" && (
+        <div className="request-actions">
+            <button
+                className="approve-btn"
+                onClick={() => handleRequestStatus(request.id, "Approved")}
+            >
+                Approve
+            </button>
+
+            <button
+                className="reject-btn"
+                onClick={() => handleRequestStatus(request.id, "Rejected")}
+            >
+                Reject
+            </button>
+        </div>
+    )}
+</div>
             ))}
         </div>
     </div>

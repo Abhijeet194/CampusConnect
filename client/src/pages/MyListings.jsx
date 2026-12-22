@@ -8,6 +8,8 @@ function MyListings() {
     const [myListings, setMyListings] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [purchaseRequestCount, setPurchaseRequestCount] = useState(0);
+    const [rentalRequestCount, setRentalRequestCount] = useState(0);
 
     useEffect(() => {
         const fetchMyListings = async () => {
@@ -40,6 +42,47 @@ function MyListings() {
 
         fetchMyListings();
     }, []);
+
+    useEffect(() => {
+    const fetchRequestCounts = async () => {
+        try {
+            const token = sessionStorage.getItem("token");
+
+            const [purchaseResponse, rentalResponse] = await Promise.all([
+                fetch("http://localhost:5000/api/purchases/incoming", {
+                    headers: { Authorization: `Bearer ${token}` }
+                }),
+                fetch("http://localhost:5000/api/rentals/incoming", {
+                    headers: { Authorization: `Bearer ${token}` }
+                })
+            ]);
+
+            const purchaseData = await purchaseResponse.json();
+            const rentalData = await rentalResponse.json();
+
+            if (!purchaseResponse.ok || !rentalResponse.ok) {
+                throw new Error("Failed to fetch request counts.");
+            }
+
+            setPurchaseRequestCount(
+                (purchaseData.requests || []).filter(
+                    (request) => request.status === "Pending"
+                ).length
+            );
+
+            setRentalRequestCount(
+                (rentalData.requests || []).filter(
+                    (request) => request.status === "Pending"
+                ).length
+            );
+
+        } catch (error) {
+            console.error("Failed to fetch request counts:", error);
+        }
+    };
+
+    fetchRequestCounts();
+}, []);
 
     const handleRemoveListing = async (listingId) => {
     if (!window.confirm("Are you sure you want to remove this listing?")) {
@@ -166,20 +209,31 @@ const handlePermanentDelete = async (listingId) => {
                 ← Back to Marketplace
             </button>
 
-            <h1>My Listings</h1>
+            <h1 className="my-listings-title">My Listings</h1>
 <p>Manage the items you have posted on CampusConnect.</p>
 
 <button
-    className="approve-btn"
+    className="approve-btn request-notification-btn"
     onClick={() => navigate("/incoming-purchase-requests")}
 >
     Incoming Purchase Requests
+    {purchaseRequestCount > 0 && (
+        <span className="notification-badge">
+            {purchaseRequestCount}
+        </span>
+    )}
 </button>
+
 <button
-    className="approve-btn"
+    className="approve-btn request-notification-btn"
     onClick={() => navigate("/incoming-rental-requests")}
 >
     Incoming Rental Requests
+    {rentalRequestCount > 0 && (
+        <span className="notification-badge">
+            {rentalRequestCount}
+        </span>
+    )}
 </button>
 
             {loading && <p>Loading your listings...</p>}
@@ -242,6 +296,14 @@ const handlePermanentDelete = async (listingId) => {
             Delete Permanently
         </button>
     </>
+)}
+{listing.listing_type === "Sale" && listing.status === "Sold" && (
+    <button
+        className="reject-btn"
+        onClick={() => handlePermanentDelete(listing.id)}
+    >
+        Delete Permanently
+    </button>
 )}
 
                         </div>

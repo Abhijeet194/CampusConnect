@@ -145,6 +145,7 @@ const getIncomingPurchaseRequests = async (req, res) => {
 )
 `)
             .eq("seller_id", req.user.id)
+            .not("listing_id", "is", null)
             .order("created_at", { ascending: false });
 
         if (error) throw error;

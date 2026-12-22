@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/marketplace.css";
+import "../styles/incomingPurchaseRequests.css";
 
 function IncomingRentalRequests() {
     const navigate = useNavigate();
@@ -154,10 +155,18 @@ function IncomingRentalRequests() {
             <div className="incoming-requests-list">
                 {incomingRequests.map((request) => (
                     <div className="incoming-request-card" key={request.id}>
-                        <div className="request-card-top">
-                            <h3>
-                                {request.marketplace_listings?.title || "Rental Item"}
-                            </h3>
+                        {request.marketplace_listings?.image_url && (
+    <img
+        src={request.marketplace_listings.image_url}
+        alt={request.marketplace_listings?.title || "Rental Item"}
+        className="listing-image"
+    />
+)}
+
+<div className="request-card-top">
+    <h3>
+        {request.marketplace_listings?.title || "Rental Item"}
+    </h3>
 
                             <span className={`request-status ${request.status.toLowerCase()}`}>
                                 {request.status}
@@ -172,6 +181,15 @@ function IncomingRentalRequests() {
                         </p>
 
                         <div className="request-details">
+                            <p>
+    <strong>Email</strong>
+    <span>{request.users?.email || "Not available"}</span>
+</p>
+
+<p>
+    <strong>Mobile</strong>
+    <span>{request.users?.mobile_number || "Not available"}</span>
+</p>
                             <p>
                                 <strong>Rental Period</strong>
                                 <span>

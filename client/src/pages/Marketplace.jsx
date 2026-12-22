@@ -477,23 +477,10 @@ const handleCancelPurchaseRequest = async (requestId) => {
             throw new Error(data.message || "Failed to cancel purchase request.");
         }
 
-        // Refresh my purchase requests
-        const requestsResponse = await fetch(
-            "http://localhost:5000/api/purchases/my",
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
-            }
-        );
-
-        const requestsData = await requestsResponse.json();
-
-        if (!requestsResponse.ok) {
-            throw new Error("Request cancelled, but refreshing the list failed.");
-        }
-
-        setMyPurchaseRequests(requestsData.requests || []);
+        // Remove cancelled request from the displayed list
+setMyPurchaseRequests((prevRequests) =>
+    prevRequests.filter((request) => request.id !== requestId)
+);
 
         alert(data.message || "Purchase request cancelled successfully.");
 
@@ -720,14 +707,18 @@ const handleCancelRentalRequest = async (requestId) => {
         )}
 
         {!purchaseRequestsLoading && !purchaseRequestsError &&
-            myPurchaseRequests.length === 0 && (
+    myPurchaseRequests.filter(
+        (request) => request.status !== "Cancelled"
+    ).length === 0 && (
                 <p className="empty-requests">
                     You haven't requested to purchase any items yet.
                 </p>
             )}
 
         <div className="incoming-requests-list">
-            {myPurchaseRequests.map((request) => (
+            {myPurchaseRequests
+    .filter((request) => request.status !== "Cancelled")
+    .map((request) => (
                 <div className="incoming-request-card" key={request.id}>
                     <div className="request-card-top">
                         <h3>
@@ -766,7 +757,7 @@ const handleCancelRentalRequest = async (requestId) => {
     </section>
 )}
         
-        <h2>Explore Listings</h2>
+        <h2 className="explore-listings-title">Explore Listings</h2>
         <p>Find useful items available on your campus.</p>
     </div>
 
@@ -810,9 +801,15 @@ const handleCancelRentalRequest = async (requestId) => {
                         )}
 
                         <div className="listing-details">
-                            <span className="listing-category">
-                                {listing.category}
-                            </span>
+    <div className="listing-card-labels">
+        <span className="listing-category">
+            {listing.category}
+        </span>
+
+        <span className={`listing-type-badge ${listing.listing_type.toLowerCase()}`}>
+            {listing.listing_type === "Sale" ? "FOR SALE" : "FOR RENT"}
+        </span>
+    </div>
 
                             <h3>{listing.title}</h3>
 
