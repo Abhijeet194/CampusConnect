@@ -172,6 +172,11 @@ function IncomingRentalRequests() {
                                 {request.status}
                             </span>
                         </div>
+                        <p className="request-price">
+    ₹{request.marketplace_listings?.price}
+    {" / "}
+    {request.marketplace_listings?.rental_unit}
+</p>
 
                         <p className="request-renter">
                             Requested by:{" "}

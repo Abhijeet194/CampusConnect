@@ -258,7 +258,12 @@ const handlePermanentDelete = async (listingId) => {
                         <div className="listing-details">
                             <h3>{listing.title}</h3>
                             <p>Type: {listing.listing_type}</p>
-                            <h2>₹{listing.price}</h2>
+                            <h2>
+    ₹{listing.price}
+    {listing.listing_type === "Rent" && listing.rental_unit && (
+        <span> / {listing.rental_unit}</span>
+    )}
+</h2>
                             <p>Category: {listing.category}</p>
                         <p>
         Status:{" "}
