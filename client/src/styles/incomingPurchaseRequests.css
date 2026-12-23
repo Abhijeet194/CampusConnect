@@ -189,3 +189,39 @@
     font-size: 20px;
     font-weight: 700;
 }
+
+.incoming-requests-header {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 20px;
+    transform: translateY(-10px);
+}
+
+.incoming-requests-header h1 {
+    font-size: 40px;
+    color: rgba(50, 50, 90, 0.90);
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.incoming-requests-header p {
+    margin-top: 0;
+}
+
+.incoming-rental-header {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 20px;
+    transform: translateY(-10px);
+}
+
+.incoming-rental-header h1 {
+    font-size: 40px;
+    color: rgba(50, 50, 90, 0.90);
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.incoming-rental-header p {
+    margin-top: 0;
+}

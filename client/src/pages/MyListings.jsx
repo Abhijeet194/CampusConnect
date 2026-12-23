@@ -209,8 +209,10 @@ const handlePermanentDelete = async (listingId) => {
                 ← Back to Marketplace
             </button>
 
-            <h1 className="my-listings-title">My Listings</h1>
-<p>Manage the items you have posted on CampusConnect.</p>
+            <div className="my-listings-header">
+    <h1 className="my-listings-title">My Listings</h1>
+    <p>Manage the items you have posted on CampusConnect.</p>
+</div>
 
 <div className="request-notification-actions">
 <button

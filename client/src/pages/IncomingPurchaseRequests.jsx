@@ -100,8 +100,10 @@ function IncomingPurchaseRequests() {
         <button onClick={() => navigate("/my-listings")}>
     ← Back to My Listings
 </button>
-        <h1>Incoming Purchase Requests</h1>
-<p>Manage purchase requests from other students.</p>
+        <div className="incoming-requests-header">
+    <h1>Incoming Purchase Requests</h1>
+    <p>Manage purchase requests from other students.</p>
+</div>
 
 <div className="requests-heading">
     <h2>Purchase Requests</h2>

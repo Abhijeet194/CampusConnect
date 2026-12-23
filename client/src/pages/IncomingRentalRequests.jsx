@@ -127,8 +127,10 @@ function IncomingRentalRequests() {
                 ← Back to My Listings
             </button>
 
-            <h1>Incoming Rental Requests</h1>
-            <p>Manage rental requests from other students.</p>
+            <div className="incoming-rental-header">
+    <h1>Incoming Rental Requests</h1>
+    <p>Manage rental requests from other students.</p>
+</div>
 
             <div className="requests-heading">
                 <h2>Rental Requests</h2>
