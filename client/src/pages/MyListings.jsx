@@ -212,6 +212,7 @@ const handlePermanentDelete = async (listingId) => {
             <h1 className="my-listings-title">My Listings</h1>
 <p>Manage the items you have posted on CampusConnect.</p>
 
+<div className="request-notification-actions">
 <button
     className="approve-btn request-notification-btn"
     onClick={() => navigate("/incoming-purchase-requests")}
@@ -235,6 +236,7 @@ const handlePermanentDelete = async (listingId) => {
         </span>
     )}
 </button>
+</div>
 
             {loading && <p>Loading your listings...</p>}
 

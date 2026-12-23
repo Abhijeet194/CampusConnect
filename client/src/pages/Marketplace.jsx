@@ -16,6 +16,8 @@ function Marketplace() {
     const navigate = useNavigate();
     const [myRentalRequests, setMyRentalRequests] = useState([]);
     const [myPurchaseRequests, setMyPurchaseRequests] = useState([]);
+    const [incomingPurchaseCount, setIncomingPurchaseCount] = useState(0);
+    const [incomingRentalCount, setIncomingRentalCount] = useState(0);
     
 
     const [purchaseMessage, setPurchaseMessage] = useState("");
@@ -48,6 +50,48 @@ function Marketplace() {
 const [selectedImage, setSelectedImage] = useState(null);
 const [submitting, setSubmitting] = useState(false);
 const [formError, setFormError] = useState("");
+
+useEffect(() => {
+    const fetchIncomingRequestCounts = async () => {
+        if (user?.role !== "student") return;
+
+        try {
+            const token = sessionStorage.getItem("token");
+
+            const [purchaseResponse, rentalResponse] = await Promise.all([
+                fetch("http://localhost:5000/api/purchases/incoming", {
+                    headers: { Authorization: `Bearer ${token}` }
+                }),
+                fetch("http://localhost:5000/api/rentals/incoming", {
+                    headers: { Authorization: `Bearer ${token}` }
+                })
+            ]);
+
+            const purchaseData = await purchaseResponse.json();
+            const rentalData = await rentalResponse.json();
+
+            if (!purchaseResponse.ok || !rentalResponse.ok) {
+                throw new Error("Failed to fetch incoming request counts.");
+            }
+
+            setIncomingPurchaseCount(
+                (purchaseData.requests || []).filter(
+                    (request) => request.status === "Pending"
+                ).length
+            );
+
+            setIncomingRentalCount(
+                (rentalData.requests || []).filter(
+                    (request) => request.status === "Pending"
+                ).length
+            );
+        } catch (error) {
+            console.error("Failed to fetch incoming request counts:", error);
+        }
+    };
+
+    fetchIncomingRequestCounts();
+}, [user?.role]);
 
 useEffect(() => {
     const fetchListings = async () => {
@@ -584,11 +628,16 @@ const handleCancelRentalRequest = async (requestId) => {
     {user?.role === "student" && (
         <div className="marketplace-header-actions">
             <button
-                className="my-listings-btn"
-                onClick={() => navigate("/my-listings")}
-            >
-                My Listings
-            </button>
+    className="my-listings-btn"
+    onClick={() => navigate("/my-listings")}
+>
+    My Listings
+    {(incomingPurchaseCount + incomingRentalCount) > 0 && (
+        <span className="notification-badge">
+            {incomingPurchaseCount + incomingRentalCount}
+        </span>
+    )}
+</button>
 
             <button
                 className="add-listing-btn"
