@@ -181,6 +181,12 @@
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
+.listing-card .listing-details h2 {
+  margin-top: 0;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
 .listing-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
@@ -206,7 +212,7 @@
 }
 
 .listing-details {
-    padding: 18px;
+    padding: 0px 15px;
 }
 
 .listing-category {
@@ -749,8 +755,8 @@
     color: #1d4ed8;
 }
 
-.explore-listings-title {
-    color: #1e293b;
-    font-size: 26px;
+.marketplace-content h2.explore-listings-title {
+  color: #1e293b;
+  font-size: 27px;
 }
 
