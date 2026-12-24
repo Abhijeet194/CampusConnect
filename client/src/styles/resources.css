@@ -39,12 +39,19 @@
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
 }
 
+.booking-section {
+  max-width: 650px;
+  width: 100%;
+  margin: 0 auto 25px;
+}
+
 .resource-section h2 {
     color: #475569
 }
 
 .booking-section h2 {
-    color: #475569
+    color: #475569;
+    text-align: center;
 }
 
 .my-bookings-section h2 {
