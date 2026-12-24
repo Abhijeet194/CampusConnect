@@ -1,4 +1,3 @@
-
 const supabase = require("../config/supabase");
 
 // Report a lost or found item
@@ -10,7 +9,8 @@ const createItem = async (req, res) => {
             category,
             item_type,
             location,
-            contact_phone
+            contact_phone,
+            image_url
         } = req.body || {};
 
         if (
@@ -41,7 +41,8 @@ const createItem = async (req, res) => {
                 category,
                 item_type,
                 location,
-                contact_phone
+                contact_phone,
+                image_url: image_url || null
             }])
             .select()
             .single();
@@ -75,6 +76,7 @@ const getAllItems = async (req, res) => {
                 item_type,
                 location,
                 contact_phone,
+                image_url,
                 status,
                 created_at,
                 users(full_name)

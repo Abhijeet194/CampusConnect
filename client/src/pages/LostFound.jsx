@@ -8,6 +8,8 @@ function LostFound() {
     const [myItems, setMyItems] = useState([]);
     const [loading, setLoading] = useState(true);
     const [message, setMessage] = useState("");
+    const [imageFile, setImageFile] = useState(null);
+    const [imagePreview, setImagePreview] = useState("");
 
     const [form, setForm] = useState({
         item_name: "",
@@ -58,45 +60,99 @@ function LostFound() {
         });
     };
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setMessage("");
+    const handleImageChange = (e) => {
+    const file = e.target.files[0];
 
-        try {
-            const response = await fetch(
-                "http://localhost:5000/api/lost-found",
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        setMessage("Please select a valid image.");
+        return;
+    }
+
+    setImageFile(file);
+    setImagePreview(URL.createObjectURL(file));
+    setMessage("");
+};
+
+    
+const handleSubmit = async (e) => {
+    e.preventDefault();
+    setMessage("");
+
+    try {
+        let image_url = null;
+
+        // Upload image if selected
+        if (imageFile) {
+            const imageFormData = new FormData();
+            imageFormData.append("image", imageFile);
+
+            const uploadResponse = await fetch(
+                "http://localhost:5000/api/lost-found/upload-image",
                 {
                     method: "POST",
                     headers: {
-                        "Content-Type": "application/json",
                         Authorization: `Bearer ${token}`
                     },
-                    body: JSON.stringify(form)
+                    body: imageFormData
                 }
             );
 
-            const data = await response.json();
+            const uploadData = await uploadResponse.json();
 
-            if (!response.ok) {
-                throw new Error(data.message || "Unable to report item.");
+            if (!uploadResponse.ok) {
+                throw new Error(
+                    uploadData.message || "Image upload failed."
+                );
             }
 
-            setMessage("Item reported successfully!");
-
-            setForm({
-                item_name: "",
-                description: "",
-                category: "",
-                item_type: "Lost",
-                location: "",
-                contact_phone: ""
-            });
-
-            await fetchItems();
-        } catch (error) {
-            setMessage(error.message);
+            image_url = uploadData.image_url;
         }
-    };
+
+        // Submit report
+        const response = await fetch(
+            "http://localhost:5000/api/lost-found",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    ...form,
+                    image_url
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to report item.");
+        }
+
+        setMessage("Item reported successfully!");
+
+        setForm({
+            item_name: "",
+            description: "",
+            category: "",
+            item_type: "Lost",
+            location: "",
+            contact_phone: ""
+        });
+
+        setImageFile(null);
+        setImagePreview("");
+
+        await fetchItems();
+
+    } catch (error) {
+        setMessage(error.message);
+    }
+};
+
 
     const handleDelete = async (id) => {
     const confirmDelete = window.confirm(
@@ -185,6 +241,28 @@ function LostFound() {
                             required
                         />
 
+                        <label>Upload Item Image</label>
+                        <input
+                            type="file"
+                            accept="image/png, image/jpeg, image/webp"
+                            onChange={handleImageChange}
+                        />
+
+                        {imagePreview && (
+                            <div className="image-preview">
+                                <img src={imagePreview} alt="Item preview" />
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setImageFile(null);
+                                        setImagePreview("");
+                                    }}
+                                >
+                                    Remove Image
+                                </button>
+                            </div>
+                        )}
+
                         <label>Category</label>
                         <select
                             name="category"
@@ -250,6 +328,14 @@ function LostFound() {
                                         {item.item_type}
                                     </span>
 
+                                    {item.image_url && (
+                                        <img
+                                            src={item.image_url}
+                                            alt={item.item_name}
+                                            className="lost-found-item-image"
+                                        />
+                                    )}
+
                                     <h3>{item.item_name}</h3>
                                     <p>{item.description}</p>
 
@@ -277,10 +363,18 @@ function LostFound() {
                             {myItems.map((item) => (
                                 <div className="my-report-card" key={item.id}>
                                     <div>
-                                        <h3>{item.item_name}</h3>
-                                        <p>{item.item_type} · {item.category}</p>
-                                        <p>Location: {item.location}</p>
-                                    </div>
+                                    {item.image_url && (
+                                        <img
+                                            src={item.image_url}
+                                            alt={item.item_name}
+                                            className="lost-found-item-image"
+                                        />
+                                    )}
+
+                                    <h3>{item.item_name}</h3>
+                                    <p>{item.item_type} · {item.category}</p>
+                                    <p>Location: {item.location}</p>
+                                </div>
 
                                     <span className={`item-status ${item.status.toLowerCase()}`}>
                                         {item.status}
