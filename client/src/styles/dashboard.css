@@ -129,3 +129,8 @@
     flex-wrap: wrap;
   }
 }
+
+.edit-profile-btn {
+  position: relative;
+  top: 6px;
+}
