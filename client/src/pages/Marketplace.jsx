@@ -700,7 +700,7 @@ const handleCancelRentalRequest = async (requestId) => {
 
         <div className="incoming-requests-list">
             {myRentalRequests.map((request) => (
-                <div className="incoming-request-card" key={request.id}>
+                <div className="incoming-request-card my-rental-request-card" key={request.id}>
                     <div className="request-card-top">
                         <h3>{request.marketplace_listings?.title || "Rental Item"}</h3>
 
@@ -768,7 +768,7 @@ const handleCancelRentalRequest = async (requestId) => {
             {myPurchaseRequests
     .filter((request) => request.status !== "Cancelled")
     .map((request) => (
-                <div className="incoming-request-card" key={request.id}>
+                <div className="incoming-request-card my-purchase-request-card" key={request.id}>
                     <div className="request-card-top">
                         <h3>
                             {request.marketplace_listings?.title || "Purchase Item"}
@@ -1111,7 +1111,7 @@ const handleCancelRentalRequest = async (requestId) => {
                 <p className="marketplace-error">{rentalError}</p>
             )}
 
-            <button type="submit" disabled={rentalSubmitting}>
+            <button type="submit" className="purchase-submit-btn" disabled={rentalSubmitting}>
                 {rentalSubmitting ? "Submitting..." : "Send Rental Request"}
             </button>
 
@@ -1139,7 +1139,7 @@ const handleCancelRentalRequest = async (requestId) => {
                 <p className="marketplace-error">{purchaseError}</p>
             )}
 
-            <button type="submit" disabled={purchaseSubmitting}>
+            <button type="submit" className="purchase-submit-btn" disabled={purchaseSubmitting}>
                 {purchaseSubmitting ? "Submitting..." : "Send Purchase Request"}
             </button>
         </form>

@@ -1,5 +1,6 @@
 
 import { useEffect, useState, useCallback } from "react";
+import { Link } from "react-router-dom";
 import "../styles/complaints.css";
 import Sidebar from "../components/Sidebar";
 
@@ -90,6 +91,9 @@ function Complaints() {
                 <p className="complaints-subtitle">
                     Submit and track your campus complaints.
                 </p>
+                <Link to="/dashboard" className="back-link">
+                        Back to Dashboard
+                    </Link>
 
                 <div className="complaint-form-card">
                     <h2>Submit a Complaint</h2>

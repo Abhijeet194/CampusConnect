@@ -301,7 +301,7 @@
 }
 
 .listing-modal-header button {
-    background: #f1f5f9;
+    background: red;
     border: none;
     width: 34px;
     height: 34px;
@@ -490,8 +490,9 @@
 
 .incoming-requests-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(4, 300px);
+    gap: 50px;
+    justify-content: start;
 }
 
 .incoming-request-card {
@@ -602,6 +603,7 @@
 .reject-btn {
     background: #fee2e2;
     color: #b91c1c;
+    margin-right: 10px;
 }
 
 .reject-btn:hover {
@@ -804,6 +806,24 @@
     margin-top: -19px;
     margin-bottom: 55px;
     flex-wrap: wrap;
+}
+
+.purchase-submit-btn {
+  margin-bottom: 5px;
+}
+
+.my-rental-request-card {
+    width: 335px;
+    min-width: 335px;
+    max-width: 335px;
+    box-sizing: border-box;
+}
+
+.my-purchase-request-card {
+    width: 335px;
+    min-width: 335px;
+    max-width: 335px;
+    box-sizing: border-box;
 }
 
 
