@@ -291,6 +291,7 @@ const handlePermanentDelete = async (listingId) => {
 
 {listing.status === "Removed" && (
     <>
+    <div className="listing-action-buttons">
         <button
             className="approve-btn"
             onClick={() => handleResellListing(listing.id)}
@@ -302,8 +303,9 @@ const handlePermanentDelete = async (listingId) => {
             className="reject-btn"
             onClick={() => handlePermanentDelete(listing.id)}
         >
-            Delete Permanently
+            Delete permanently
         </button>
+        </div>
     </>
 )}
 {listing.listing_type === "Sale" && listing.status === "Sold" && (
@@ -311,7 +313,7 @@ const handlePermanentDelete = async (listingId) => {
         className="reject-btn"
         onClick={() => handlePermanentDelete(listing.id)}
     >
-        Delete Permanently
+        Delete
     </button>
 )}
 
