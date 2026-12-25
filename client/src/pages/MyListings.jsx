@@ -248,7 +248,7 @@ const handlePermanentDelete = async (listingId) => {
                 <p>You haven't posted any listings yet.</p>
             )}
 
-            <div className="marketplace-grid">
+            <div className="marketplace-grid my-listings-grid">
                 {myListings.map((listing) => (
                     <div className="listing-card" key={listing.id}>
                         {listing.image_url && (

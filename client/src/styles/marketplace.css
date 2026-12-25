@@ -173,6 +173,18 @@
     margin-top: 25px;
 }
 
+.my-listings-grid {
+    grid-template-columns: repeat(auto-fill, 300px);
+    justify-content: start;
+}
+
+.my-listings-grid .listing-card {
+    width: 300px;
+    min-width: 300px;
+    max-width: 300px;
+    box-sizing: border-box;
+}
+
 .listing-card {
     background: white;
     border: 1px solid #e2e8f0;
@@ -828,12 +840,13 @@
 
 .listing-action-buttons {
     display: flex;
-    gap: 69px;
+    gap: 58px;
     margin-top: 8px;
 }
 
 .listing-action-buttons button {
     margin: 0;
+    white-space: nowrap;
 }
 
 .marketplace-grid .listing-card .listing-details h3 {
