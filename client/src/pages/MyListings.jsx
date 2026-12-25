@@ -313,7 +313,7 @@ const handlePermanentDelete = async (listingId) => {
         className="reject-btn"
         onClick={() => handlePermanentDelete(listing.id)}
     >
-        Delete
+        Delete permanently
     </button>
 )}
 

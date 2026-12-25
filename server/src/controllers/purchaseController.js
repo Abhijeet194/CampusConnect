@@ -102,10 +102,16 @@ const getMyPurchaseRequests = async (req, res) => {
         const { data, error } = await supabase
             .from("purchase_requests")
             .select(`
-                *,
-                marketplace_listings(title, price, image_url, listing_type)
-            `)
+    *,
+    marketplace_listings(title, price, image_url, listing_type),
+    users!purchase_requests_seller_id_fkey(
+        id,
+        full_name,
+        mobile_number
+    )
+`)
             .eq("buyer_id", req.user.id)
+            .eq("is_archived", false)
             .order("created_at", { ascending: false });
 
         if (error) throw error;
@@ -119,6 +125,45 @@ const getMyPurchaseRequests = async (req, res) => {
 
         return res.status(500).json({
             message: "Failed to fetch your purchase requests."
+        });
+    }
+};
+
+// Get archived purchase requests (history)
+const getPurchaseRequestHistory = async (req, res) => {
+    try {
+        if (req.user.role !== "student") {
+            return res.status(403).json({
+                message: "Only students can access purchase history."
+            });
+        }
+
+        const { data, error } = await supabase
+            .from("purchase_requests")
+            .select(`
+                *,
+                marketplace_listings(title, price, image_url, listing_type),
+                users!purchase_requests_seller_id_fkey(
+                    id,
+                    full_name,
+                    mobile_number
+                )
+            `)
+            .eq("buyer_id", req.user.id)
+            .eq("is_archived", true)
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        return res.status(200).json({
+            requests: data
+        });
+
+    } catch (error) {
+        console.error("Get purchase history error:", error);
+
+        return res.status(500).json({
+            message: "Failed to fetch purchase history."
         });
     }
 };
@@ -311,11 +356,56 @@ const cancelPurchaseRequest = async (req, res) => {
     }
 };
 
+// Move an approved purchase request to history
+const archivePurchaseRequest = async (req, res) => {
+    try {
+        if (req.user.role !== "student") {
+            return res.status(403).json({
+                message: "Only students can archive purchase requests."
+            });
+        }
+
+        const { id } = req.params;
+
+        const { data, error } = await supabase
+            .from("purchase_requests")
+            .update({ is_archived: true })
+            .eq("id", id)
+            .eq("buyer_id", req.user.id)
+            .eq("status", "Approved")
+            .eq("is_archived", false)
+            .select()
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data) {
+            return res.status(404).json({
+                message: "Approved purchase request not found."
+            });
+        }
+
+        return res.status(200).json({
+            message: "Purchase request moved to history.",
+            request: data
+        });
+
+    } catch (error) {
+        console.error("Archive purchase request error:", error);
+
+        return res.status(500).json({
+            message: "Failed to move purchase request to history."
+        });
+    }
+};
+
 
 module.exports = {
     createPurchaseRequest,
     getMyPurchaseRequests,
     getIncomingPurchaseRequests,
     updatePurchaseRequestStatus,
-    cancelPurchaseRequest
+    cancelPurchaseRequest,
+    archivePurchaseRequest,
+    getPurchaseRequestHistory
 };

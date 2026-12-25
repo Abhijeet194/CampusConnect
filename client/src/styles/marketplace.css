@@ -856,6 +856,81 @@
     overflow-wrap: break-word;
 }
 
+/* Purchase History Modal */
+
+.purchase-heading-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.history-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.history-btn:hover {
+    background: #1d4ed8;
+}
+
+.history-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.history-modal {
+    background: white;
+    width: 90%;
+    max-width: 1100px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    padding: 25px;
+    position: relative;
+}
+
+.history-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.history-modal-header h2 {
+    color:#64748b;
+    margin: 0;
+}
+
+.history-close-btn {
+    background: transparent;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #333;
+}
+
+@media (max-width: 600px) {
+    .history-modal {
+        width: 100%;
+        padding: 16px;
+    }
+
+    .purchase-heading-actions {
+        gap: 6px;
+    }
+}
+
 
 
 

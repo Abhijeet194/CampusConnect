@@ -155,16 +155,20 @@ const getMyRentalRequests = async (req, res) => {
         const { data, error } = await supabase
             .from("rental_requests")
             .select(`
-                *,
-                marketplace_listings (
-                    title,
-                    listing_type,
-                    price,
-                    rental_unit,
-                    image_url,
-                    seller_id
-                )
-            `)
+    *,
+    marketplace_listings (
+        title,
+        listing_type,
+        price,
+        rental_unit,
+        image_url,
+        seller_id,
+        users!marketplace_listings_seller_id_fkey (
+            full_name,
+            mobile_number
+        )
+    )
+`)
             .eq("renter_id", renter_id)
             .order("created_at", { ascending: false });
 

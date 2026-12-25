@@ -16,6 +16,10 @@ function Marketplace() {
     const navigate = useNavigate();
     const [myRentalRequests, setMyRentalRequests] = useState([]);
     const [myPurchaseRequests, setMyPurchaseRequests] = useState([]);
+    const [purchaseHistory, setPurchaseHistory] = useState([]);
+    const [historyModalOpen, setHistoryModalOpen] = useState(false);
+    const [historyLoading, setHistoryLoading] = useState(false);
+    const [historyError, setHistoryError] = useState("");
     const [incomingPurchaseCount, setIncomingPurchaseCount] = useState(0);
     const [incomingRentalCount, setIncomingRentalCount] = useState(0);
     
@@ -236,6 +240,78 @@ useEffect(() => {
 
     fetchMyPurchaseRequests();
 }, []);
+
+const fetchPurchaseHistory = async () => {
+    setHistoryLoading(true);
+    setHistoryError("");
+
+    try {
+        const token = sessionStorage.getItem("token");
+
+        const response = await fetch(
+            "http://localhost:5000/api/purchases/history",
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Failed to load purchase history."
+            );
+        }
+
+        setPurchaseHistory(data.requests || []);
+
+    } catch (err) {
+        setHistoryError(err.message);
+    } finally {
+        setHistoryLoading(false);
+    }
+};
+
+const handleArchivePurchaseRequest = async (requestId) => {
+    if (!window.confirm("Move this approved purchase request to history?")) {
+        return;
+    }
+
+    try {
+        const token = sessionStorage.getItem("token");
+
+        const response = await fetch(
+            `http://localhost:5000/api/purchases/${requestId}/archive`,
+            {
+                method: "PATCH",
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Failed to move request to history."
+            );
+        }
+
+        setMyPurchaseRequests(prev =>
+            prev.filter(request => request.id !== requestId)
+        );
+
+        if (historyModalOpen) {
+            await fetchPurchaseHistory();
+        }
+
+    } catch (err) {
+        alert(err.message);
+    }
+};
 
 const handleCreateListing = async (e) => {
     e.preventDefault();
@@ -719,6 +795,23 @@ const handleCancelRentalRequest = async (requestId) => {
                             <strong>Message</strong>
                             <span>{request.message || "No message provided"}</span>
                         </p>
+                        {request.status === "Approved" && (
+    <>
+        <p>
+            <strong>Seller</strong>
+            <span>
+                {request.marketplace_listings?.users?.full_name || "N/A"}
+            </span>
+        </p>
+
+        <p>
+            <strong>Seller Mobile</strong>
+            <span>
+                {request.marketplace_listings?.users?.mobile_number || "Not provided"}
+            </span>
+        </p>
+    </>
+)}
                     </div>
                     {request.status === "Pending" && (
                 <div className="request-actions">
@@ -744,9 +837,21 @@ const handleCancelRentalRequest = async (requestId) => {
                 <p>Track the items you have requested to buy.</p>
             </div>
 
-            <span className="request-count">
-                {myPurchaseRequests.filter(r => r.status === "Pending").length} Pending
-            </span>
+            <div className="purchase-heading-actions">
+    <span className="request-count">
+        {myPurchaseRequests.filter(r => r.status === "Pending").length} Pending
+    </span>
+
+    <button
+        className="history-btn"
+        onClick={() => {
+            setHistoryModalOpen(true);
+            fetchPurchaseHistory();
+        }}
+    >
+        History
+    </button>
+</div>
         </div>
 
         {purchaseRequestsLoading && <p>Loading purchase requests...</p>}
@@ -789,16 +894,40 @@ const handleCancelRentalRequest = async (requestId) => {
                             <strong>Message</strong>
                             <span>{request.message || "No message provided"}</span>
                         </p>
+                        {request.status === "Approved" && (
+    <>
+        <p>
+            <strong>Seller</strong>
+            <span>{request.users?.full_name || "N/A"}</span>
+        </p>
+
+        <p>
+            <strong>Seller Mobile</strong>
+            <span>{request.users?.mobile_number || "Not provided"}</span>
+        </p>
+    </>
+)}
                     </div>
                     {request.status === "Pending" && (
-                <div className="request-actions">
-            <button
-                className="reject-btn"
-                onClick={() => handleCancelPurchaseRequest(request.id)}
-            >
-                Cancel Request
-            </button>
-        </div>
+    <div className="request-actions">
+        <button
+            className="reject-btn"
+            onClick={() => handleCancelPurchaseRequest(request.id)}
+        >
+            Cancel Request
+        </button>
+    </div>
+)}
+
+{request.status === "Approved" && (
+    <div className="request-actions">
+        <button
+            className="history-btn"
+            onClick={() => handleArchivePurchaseRequest(request.id)}
+        >
+            Move to History
+        </button>
+    </div>
 )}
                 </div>
             ))}
@@ -1165,7 +1294,79 @@ const handleCancelRentalRequest = async (requestId) => {
         </div>
     </div>
 )}
+
+{historyModalOpen && (
+    <div className="history-modal-overlay">
+        <div className="history-modal">
+            <div className="history-modal-header">
+                <h2>Purchase History</h2>
+
+                <button
+                    className="history-close-btn"
+                    onClick={() => setHistoryModalOpen(false)}
+                >
+                    ×
+                </button>
+            </div>
+
+            {historyLoading && <p>Loading purchase history...</p>}
+
+            {historyError && (
+                <p className="error-message">{historyError}</p>
+            )}
+
+            {!historyLoading && !historyError && purchaseHistory.length === 0 && (
+                <p className="empty-requests">
+                    No archived purchase requests yet.
+                </p>
+            )}
+
+            <div className="incoming-requests-list">
+                {purchaseHistory.map((request) => (
+                    <div
+                        className="incoming-request-card my-purchase-request-card"
+                        key={request.id}
+                    >
+                        <div className="request-card-top">
+                            <h3>
+                                {request.marketplace_listings?.title || "Purchase Item"}
+                            </h3>
+
+                            <span className={`request-status ${request.status.toLowerCase()}`}>
+                                {request.status}
+                            </span>
+                        </div>
+
+                        <div className="request-details">
+                            <p>
+                                <strong>Price</strong>
+                                <span>₹{request.marketplace_listings?.price ?? "N/A"}</span>
+                            </p>
+
+                            <p>
+                                <strong>Message</strong>
+                                <span>{request.message || "No message provided"}</span>
+                            </p>
+
+                            <p>
+                                <strong>Seller</strong>
+                                <span>{request.users?.full_name || "N/A"}</span>
+                            </p>
+
+                            <p>
+                                <strong>Seller Mobile</strong>
+                                <span>{request.users?.mobile_number || "Not provided"}</span>
+                            </p>
+                        </div>
+                    </div>
+                ))}
+            </div>
         </div>
+    </div>
+)}
+        </div>
+
+        
     );
 }
 
