@@ -170,6 +170,7 @@ const getMyRentalRequests = async (req, res) => {
     )
 `)
             .eq("renter_id", renter_id)
+            .eq("is_archived", false)
             .order("created_at", { ascending: false });
 
         if (error) {
@@ -185,6 +186,96 @@ const getMyRentalRequests = async (req, res) => {
     } catch (error) {
         return res.status(500).json({
             message: error.message
+        });
+    }
+};
+
+// Move a returned rental request to history
+const archiveRentalRequest = async (req, res) => {
+    try {
+        const renter_id = req.user.id;
+        const { id } = req.params;
+
+        if (req.user.role !== "student") {
+            return res.status(403).json({
+                message: "Only students can archive rental requests."
+            });
+        }
+
+        const { data, error } = await supabase
+            .from("rental_requests")
+            .update({ is_archived: true })
+            .eq("id", id)
+            .eq("renter_id", renter_id)
+            .eq("status", "Returned")
+            .eq("is_archived", false)
+            .select()
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data) {
+            return res.status(404).json({
+                message: "Returned rental request not found."
+            });
+        }
+
+        return res.status(200).json({
+            message: "Rental request moved to history.",
+            request: data
+        });
+
+    } catch (error) {
+        console.error("Archive rental request error:", error);
+
+        return res.status(500).json({
+            message: "Failed to move rental request to history."
+        });
+    }
+};
+
+// Get archived returned rental requests for the logged-in student
+const getArchivedRentalRequests = async (req, res) => {
+    try {
+        if (req.user.role !== "student") {
+            return res.status(403).json({
+                message: "Only students can view rental request history."
+            });
+        }
+
+        const { data, error } = await supabase
+            .from("rental_requests")
+            .select(`
+                *,
+                marketplace_listings (
+                    title,
+                    listing_type,
+                    price,
+                    rental_unit,
+                    image_url,
+                    seller_id,
+                    users!marketplace_listings_seller_id_fkey (
+                        full_name,
+                        mobile_number
+                    )
+                )
+            `)
+            .eq("renter_id", req.user.id)
+            .eq("status", "Returned")
+            .eq("is_archived", true)
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        return res.status(200).json({
+            requests: data
+        });
+
+    } catch (error) {
+        console.error("Get archived rental requests error:", error);
+
+        return res.status(500).json({
+            message: "Failed to fetch rental request history."
         });
     }
 };
@@ -574,5 +665,7 @@ module.exports = {
     markRentalAsReturned,
     cancelRentalRequest,
     getRentalHistory,
-    getMyRentalListingHistory
+    getMyRentalListingHistory,
+    archiveRentalRequest,
+    getArchivedRentalRequests
 };

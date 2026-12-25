@@ -931,6 +931,24 @@
     }
 }
 
+.my-rental-request-card .request-actions {
+    margin-top: 35px;
+}
+
+.history-modal .incoming-requests-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 300px);
+    gap: 40px;
+    justify-content: start;
+}
+
+.history-modal .incoming-request-card {
+    width: 300px;
+    min-width: 300px;
+    max-width: 300px;
+    box-sizing: border-box;
+}
+
 
 
 

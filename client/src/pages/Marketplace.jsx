@@ -20,6 +20,10 @@ function Marketplace() {
     const [historyModalOpen, setHistoryModalOpen] = useState(false);
     const [historyLoading, setHistoryLoading] = useState(false);
     const [historyError, setHistoryError] = useState("");
+    const [rentalHistory, setRentalHistory] = useState([]);
+    const [rentalHistoryModalOpen, setRentalHistoryModalOpen] = useState(false);
+    const [rentalHistoryLoading, setRentalHistoryLoading] = useState(false);
+    const [rentalHistoryError, setRentalHistoryError] = useState("");
     const [incomingPurchaseCount, setIncomingPurchaseCount] = useState(0);
     const [incomingRentalCount, setIncomingRentalCount] = useState(0);
     
@@ -274,6 +278,37 @@ const fetchPurchaseHistory = async () => {
     }
 };
 
+const fetchRentalHistory = async () => {
+    try {
+        setRentalHistoryLoading(true);
+        setRentalHistoryError("");
+
+        const token = sessionStorage.getItem("token");
+
+        const response = await fetch(
+            "http://localhost:5000/api/rentals/my/history",
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Failed to fetch rental history.");
+        }
+
+        setRentalHistory(data.requests || []);
+
+    } catch (error) {
+        setRentalHistoryError(error.message);
+    } finally {
+        setRentalHistoryLoading(false);
+    }
+};
+
 const handleArchivePurchaseRequest = async (requestId) => {
     if (!window.confirm("Move this approved purchase request to history?")) {
         return;
@@ -310,6 +345,45 @@ const handleArchivePurchaseRequest = async (requestId) => {
 
     } catch (err) {
         alert(err.message);
+    }
+};
+
+const handleArchiveRentalRequest = async (requestId) => {
+    const confirmArchive = window.confirm(
+        "Move this returned rental request to history?"
+    );
+
+    if (!confirmArchive) return;
+
+    try {
+        const token = sessionStorage.getItem("token");
+
+        const response = await fetch(
+            `http://localhost:5000/api/rentals/${requestId}/archive`,
+            {
+                method: "PATCH",
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Failed to archive rental request.");
+        }
+
+        setMyRentalRequests(prev =>
+            prev.filter(request => request.id !== requestId)
+        );
+
+        if (rentalHistoryModalOpen) {
+            fetchRentalHistory();
+        }
+
+    } catch (error) {
+        alert(error.message);
     }
 };
 
@@ -759,9 +833,21 @@ const handleCancelRentalRequest = async (requestId) => {
                 <h2>My Rental Requests</h2>
                 <p>Track the items you have requested from other students.</p>
             </div>
-            <span className="request-count">
-                {myRentalRequests.filter(r => r.status === "Pending").length} Pending
-            </span>
+            <div className="purchase-heading-actions">
+    <span className="request-count">
+        {myRentalRequests.filter(r => r.status === "Pending").length} Pending
+    </span>
+
+    <button
+        className="history-btn"
+        onClick={() => {
+            setRentalHistoryModalOpen(true);
+            fetchRentalHistory();
+        }}
+    >
+        History
+    </button>
+</div>
         </div>
 
         {myRequestsLoading && <p>Loading your rental requests...</p>}
@@ -822,6 +908,17 @@ const handleCancelRentalRequest = async (requestId) => {
                     Cancel Request
             </button>
         </div>
+)}
+
+{request.status === "Returned" && (
+    <div className="request-actions">
+        <button
+            className="history-btn"
+            onClick={() => handleArchiveRentalRequest(request.id)}
+        >
+            Move to History
+        </button>
+    </div>
 )}
                 </div>
             ))}
@@ -1356,6 +1453,84 @@ const handleCancelRentalRequest = async (requestId) => {
                             <p>
                                 <strong>Seller Mobile</strong>
                                 <span>{request.users?.mobile_number || "Not provided"}</span>
+                            </p>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </div>
+)}
+
+{rentalHistoryModalOpen && (
+    <div className="history-modal-overlay">
+        <div className="history-modal">
+            <div className="history-modal-header">
+                <h2>Rental History</h2>
+
+                <button
+                    className="history-close-btn"
+                    onClick={() => setRentalHistoryModalOpen(false)}
+                >
+                    ×
+                </button>
+            </div>
+
+            {rentalHistoryLoading && <p>Loading rental history...</p>}
+
+            {rentalHistoryError && (
+                <p className="error-message">{rentalHistoryError}</p>
+            )}
+
+            {!rentalHistoryLoading &&
+                !rentalHistoryError &&
+                rentalHistory.length === 0 && (
+                    <p className="empty-requests">
+                        No archived rental requests yet.
+                    </p>
+                )}
+
+            <div className="incoming-requests-list">
+                {rentalHistory.map((request) => (
+                    <div
+                        className="incoming-request-card my-rental-request-card"
+                        key={request.id}
+                    >
+                        <div className="request-card-top">
+                            <h3>
+                                {request.marketplace_listings?.title || "Rental Item"}
+                            </h3>
+
+                            <span className={`request-status ${request.status.toLowerCase()}`}>
+                                {request.status}
+                            </span>
+                        </div>
+
+                        <div className="request-details">
+                            <p>
+                                <strong>Rental Period</strong>
+                                <span>
+                                    {request.start_date} to {request.end_date}
+                                </span>
+                            </p>
+
+                            <p>
+                                <strong>Message</strong>
+                                <span>{request.message || "No message provided"}</span>
+                            </p>
+
+                            <p>
+                                <strong>Seller</strong>
+                                <span>
+                                    {request.marketplace_listings?.users?.full_name || "N/A"}
+                                </span>
+                            </p>
+
+                            <p>
+                                <strong>Seller Mobile</strong>
+                                <span>
+                                    {request.marketplace_listings?.users?.mobile_number || "Not provided"}
+                                </span>
                             </p>
                         </div>
                     </div>
