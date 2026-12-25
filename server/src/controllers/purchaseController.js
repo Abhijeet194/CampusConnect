@@ -372,7 +372,7 @@ const archivePurchaseRequest = async (req, res) => {
             .update({ is_archived: true })
             .eq("id", id)
             .eq("buyer_id", req.user.id)
-            .eq("status", "Approved")
+            .in("status", ["Approved", "Rejected"])
             .eq("is_archived", false)
             .select()
             .maybeSingle();

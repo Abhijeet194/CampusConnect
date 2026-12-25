@@ -114,7 +114,7 @@ const login = async (req, res) => {
         // Find user by email
         const { data, error } = await supabase
             .from("users")
-            .select("id, full_name, email, password_hash, role")
+            .select("id, full_name, email, mobile_number, password_hash, role")
             .ilike("email", email.trim())
             .maybeSingle();
 
@@ -159,6 +159,7 @@ const login = async (req, res) => {
                 id: data.id,
                 full_name: data.full_name,
                 email: data.email,
+                mobile_number: data.mobile_number,
                 role: data.role
             }
         });
@@ -172,4 +173,63 @@ const login = async (req, res) => {
 }
 };
 
-module.exports = { register, login };
+const updateProfile = async (req, res) => {
+    try {
+        const { full_name, mobile_number } = req.body || {};
+
+        if (
+            typeof full_name !== "string" ||
+            typeof mobile_number !== "string" ||
+            !full_name.trim() ||
+            !/^[6-9]\d{9}$/.test(mobile_number.trim())
+        ) {
+            return res.status(400).json({
+                message: "Enter a valid name and 10-digit Indian mobile number."
+            });
+        }
+
+        const { data, error } = await supabase
+            .from("users")
+            .update({
+                full_name: full_name.trim(),
+                mobile_number: mobile_number.trim()
+            })
+            .eq("id", req.user.id)
+            .select("id, full_name, email, mobile_number, role")
+            .maybeSingle();
+
+        if (error) {
+            if (error.code === "23505") {
+                return res.status(409).json({
+                    message: "This mobile number is already registered."
+                });
+            }
+
+            console.error("Profile update database error:", error);
+
+            return res.status(500).json({
+                message: "Profile update failed. Please try again later."
+            });
+        }
+
+        if (!data) {
+            return res.status(404).json({
+                message: "User not found."
+            });
+        }
+
+        return res.status(200).json({
+            message: "Profile updated successfully.",
+            user: data
+        });
+
+    } catch (error) {
+        console.error("Profile update error:", error);
+
+        return res.status(500).json({
+            message: "Server error. Please try again later."
+        });
+    }
+};
+
+module.exports = { register, login, updateProfile };

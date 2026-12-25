@@ -16,6 +16,7 @@ import Marketplace from "./pages/Marketplace";
 import MyListings from "./pages/MyListings";
 import IncomingPurchaseRequests from "./pages/IncomingPurchaseRequests";
 import IncomingRentalRequests from "./pages/IncomingRentalRequests";
+import EditProfile from "./pages/EditProfile";
 
 function App() {
   return (
@@ -87,6 +88,14 @@ function App() {
       <Dashboard />
     </ProtectedRoute>
   }
+/>
+<Route
+    path="/profile/edit"
+    element={
+        <ProtectedRoute>
+            <EditProfile />
+        </ProtectedRoute>
+    }
 />
 
 <Route

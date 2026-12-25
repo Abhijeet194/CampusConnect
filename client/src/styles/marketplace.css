@@ -962,6 +962,26 @@
     box-sizing: border-box;
 }
 
+.my-purchase-request-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.my-purchase-request-card .request-actions {
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.my-rental-request-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.my-rental-request-card .request-actions {
+    margin-top: auto;
+    padding-top: 15px;
+}
+
 
 
 

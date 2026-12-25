@@ -207,7 +207,7 @@ const archiveRentalRequest = async (req, res) => {
             .update({ is_archived: true })
             .eq("id", id)
             .eq("renter_id", renter_id)
-            .eq("status", "Returned")
+            .in("status", ["Returned", "Rejected"])
             .eq("is_archived", false)
             .select()
             .maybeSingle();
@@ -261,7 +261,7 @@ const getArchivedRentalRequests = async (req, res) => {
                 )
             `)
             .eq("renter_id", req.user.id)
-            .eq("status", "Returned")
+            .in("status", ["Returned", "Rejected"])
             .eq("is_archived", true)
             .order("created_at", { ascending: false });
 

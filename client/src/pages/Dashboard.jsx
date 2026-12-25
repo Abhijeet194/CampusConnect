@@ -45,11 +45,18 @@ function Dashboard() {
         <section className="dashboard-grid">
 
           <div className="dashboard-card">
-            <h3>My Profile</h3>
-            <p>Name: {user.full_name}</p>
-            <p>Email: {user.email}</p>
-            <p>Role: {user.role}</p>
-          </div>
+    <h3>My Profile</h3>
+    <p>Name: {user.full_name}</p>
+    <p>Email: {user.email}</p>
+    <p>Role: {user.role}</p>
+
+    <button
+        className="edit-profile-btn"
+        onClick={() => navigate("/profile/edit")}
+    >
+        Edit Profile
+    </button>
+</div>
 
           <div className="dashboard-card">
             <h3>Complaints</h3>

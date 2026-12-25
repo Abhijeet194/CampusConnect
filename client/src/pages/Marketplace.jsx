@@ -910,7 +910,7 @@ const handleCancelRentalRequest = async (requestId) => {
         </div>
 )}
 
-{request.status === "Returned" && (
+{["Returned", "Rejected"].includes(request.status) && (
     <div className="request-actions">
         <button
             className="history-btn"
@@ -1016,7 +1016,7 @@ const handleCancelRentalRequest = async (requestId) => {
     </div>
 )}
 
-{request.status === "Approved" && (
+{["Approved", "Rejected"].includes(request.status) && (
     <div className="request-actions">
         <button
             className="history-btn"
