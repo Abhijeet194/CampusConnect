@@ -70,6 +70,7 @@ const getAllItems = async (req, res) => {
             .from("lost_found")
             .select(`
                 id,
+                user_id,
                 item_name,
                 description,
                 category,
