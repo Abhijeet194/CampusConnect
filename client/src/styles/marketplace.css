@@ -877,6 +877,16 @@
     overflow-wrap: break-word;
 }
 
+.my-purchase-request-card .request-card-top h3 {
+    height: 48px;
+    line-height: 24px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow-wrap: break-word;
+}
+
 /* Purchase History Modal */
 
 .purchase-heading-actions {
@@ -954,6 +964,16 @@
 
 .my-rental-request-card .request-actions {
     margin-top: 35px;
+}
+
+.my-rental-request-card .request-card-top h3 {
+    height: 48px;
+    line-height: 24px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow-wrap: break-word;
 }
 
 .history-modal .incoming-requests-list {
