@@ -225,3 +225,10 @@
 .incoming-rental-header p {
     margin-top: 0;
 }
+
+.incoming-request-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}

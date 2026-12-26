@@ -134,7 +134,7 @@ function IncomingPurchaseRequests() {
     )}
 
     <div className="request-card-top">
-        <h3>
+        <h3 className="incoming-request-title">
             {request.marketplace_listings?.title || "Item"}
         </h3>
 
