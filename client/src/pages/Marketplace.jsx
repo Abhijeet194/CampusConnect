@@ -1445,15 +1445,19 @@ const handleCancelRentalRequest = async (requestId) => {
                                 <span>{request.message || "No message provided"}</span>
                             </p>
 
-                            <p>
-                                <strong>Seller</strong>
-                                <span>{request.users?.full_name || "N/A"}</span>
-                            </p>
+                            {request.status === "Approved" && (
+    <>
+        <p>
+            <strong>Seller</strong>
+            <span>{request.users?.full_name || "N/A"}</span>
+        </p>
 
-                            <p>
-                                <strong>Seller Mobile</strong>
-                                <span>{request.users?.mobile_number || "Not provided"}</span>
-                            </p>
+        <p>
+            <strong>Seller Mobile</strong>
+            <span>{request.users?.mobile_number || "Not provided"}</span>
+        </p>
+    </>
+)}
                         </div>
                     </div>
                 ))}
@@ -1518,7 +1522,8 @@ const handleCancelRentalRequest = async (requestId) => {
                                 <strong>Message</strong>
                                 <span>{request.message || "No message provided"}</span>
                             </p>
-
+                    {request.status === "Approved" && (
+                        <>
                             <p>
                                 <strong>Seller</strong>
                                 <span>
@@ -1532,6 +1537,8 @@ const handleCancelRentalRequest = async (requestId) => {
                                     {request.marketplace_listings?.users?.mobile_number || "Not provided"}
                                 </span>
                             </p>
+                        </>
+                    )}
                         </div>
                     </div>
                 ))}
