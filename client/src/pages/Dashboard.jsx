@@ -78,6 +78,11 @@ function Dashboard() {
             <p>Explore upcoming college events.</p>
           </div>
 
+          <div className="dashboard-card">
+            <h3>Marketplace</h3>
+            <p>Explore Marketplace listings to buy/sell or rent items.</p>
+          </div>
+
         </section>
       </main>
     </div>
