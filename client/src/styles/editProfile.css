@@ -1,9 +1,21 @@
 /* Edit Profile Page */
 
 .edit-profile-card {
-    max-width: 650px;
+    max-width: 450px;
     margin: 30px auto;
     padding: 30px;
+    height: 500px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+
+}
+
+.dashboard-header h1 {
+    font-size: 35px;
+    color: lightslategray;
+    margin-bottom: 10px;
 }
 
 .edit-profile-form {

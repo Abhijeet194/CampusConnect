@@ -62,7 +62,7 @@ function EditProfile() {
                     </div>
                 </header>
 
-                <section className="dashboard-card edit-profile-card">
+                <section className="edit-profile-card">
                     <form className="edit-profile-form" onSubmit={handleSubmit}>
                         <div>
                             <label>Full Name</label>
