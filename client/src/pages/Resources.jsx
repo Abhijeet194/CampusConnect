@@ -17,6 +17,16 @@ function Resources() {
         purpose: ""
     });
 
+    const user = JSON.parse(sessionStorage.getItem("user") || "{}");
+
+    const [resourceForm, setResourceForm] = useState({
+        name: "",
+        resource_type: "",
+        description: "",
+        location: "",
+        capacity: ""
+    });
+
     const token = sessionStorage.getItem("token");
 
     const fetchData = useCallback(async () => {
@@ -59,6 +69,83 @@ function Resources() {
             [e.target.name]: e.target.value
         });
     };
+
+    const handleResourceChange = (e) => {
+    setResourceForm({
+        ...resourceForm,
+        [e.target.name]: e.target.value
+    });
+};
+
+const handleAddResource = async (e) => {
+    e.preventDefault();
+
+    try {
+        const response = await fetch("http://localhost:5000/api/resources", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify(resourceForm)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            setMessage(data.message || "Unable to add resource.");
+            return;
+        }
+
+        setMessage("Resource added successfully.");
+
+        setResourceForm({
+            name: "",
+            resource_type: "",
+            description: "",
+            location: "",
+            capacity: ""
+        });
+
+        fetchData();
+
+    } catch (error) {
+        setMessage("Server error while adding resource.");
+    }
+};
+
+const handleDeleteResource = async (resourceId) => {
+    const confirmed = window.confirm(
+        "Are you sure you want to delete this resource?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+        const response = await fetch(
+            `http://localhost:5000/api/resources/${resourceId}`,
+            {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            setMessage(data.message || "Unable to delete resource.");
+            return;
+        }
+
+        setMessage("Resource deleted successfully.");
+        fetchData();
+
+    } catch (error) {
+        setMessage("Server error while deleting resource.");
+    }
+};
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -130,6 +217,65 @@ function Resources() {
                 {message && <div className="resource-message">{message}</div>}
 
                 <section className="resource-section">
+                    {user?.role === "admin" && (
+    <section className="resource-admin-form">
+        <h2>Add New Resource</h2>
+
+        <form onSubmit={handleAddResource}>
+            <input
+                type="text"
+                name="name"
+                placeholder="Resource Name"
+                value={resourceForm.name}
+                onChange={handleResourceChange}
+                required
+            />
+
+            <select
+    name="resource_type"
+    value={resourceForm.resource_type}
+    onChange={handleResourceChange}
+    required
+>
+    <option value="">Select Resource Type</option>
+    <option value="Laboratory">Laboratory</option>
+    <option value="Classroom">Classroom</option>
+    <option value="Seminar Hall">Seminar Hall</option>
+    <option value="Sports Facility">Sports Facility</option>
+    <option value="Other">Other</option>
+</select>
+
+            <textarea
+                name="description"
+                placeholder="Resource Description"
+                value={resourceForm.description}
+                onChange={handleResourceChange}
+                required
+            />
+
+            <input
+                type="text"
+                name="location"
+                placeholder="Resource Location"
+                value={resourceForm.location}
+                onChange={handleResourceChange}
+                required
+            />
+
+            <input
+                type="number"
+                name="capacity"
+                placeholder="Capacity"
+                min="1"
+                value={resourceForm.capacity}
+                onChange={handleResourceChange}
+                required
+            />
+
+            <button type="submit">Add Resource</button>
+        </form>
+    </section>
+)}
                     <h2>Available Resources</h2>
 
                     <div className="resource-grid">
@@ -146,6 +292,14 @@ function Resources() {
                                     <span>Location: {resource.location}</span>
                                     <span>Capacity: {resource.capacity}</span>
                                 </div>
+                                {user?.role === "admin" && (
+    <button
+        className="delete-resource-btn"
+        onClick={() => handleDeleteResource(resource.id)}
+    >
+        Delete Resource
+    </button>
+)}
                             </div>
                         ))}
                     </div>

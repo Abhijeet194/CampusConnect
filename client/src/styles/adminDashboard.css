@@ -13,8 +13,10 @@
 }
 
 .admin-header h1 {
+    color:#475569;
     font-size: 28px;
     margin-bottom: 8px;
+    margin-top: -10px;
 }
 
 .admin-header p {

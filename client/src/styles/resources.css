@@ -76,6 +76,9 @@
     border: 1px solid #e2e8f0;
     border-radius: 10px;
     padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .resource-type {
@@ -238,3 +241,81 @@
         align-items: flex-start;
     }
 }
+
+/* Admin resource management */
+.resource-admin-form {
+    background: #ffffff;
+    padding: 22px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    max-width: 650px;
+    margin: 30px auto;
+    margin-top: 2px;
+}
+
+.resource-admin-form h2 {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.resource-admin-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.resource-admin-form input,
+.resource-admin-form textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.resource-admin-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.resource-admin-form button,
+.delete-resource-btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.resource-admin-form button {
+    background: #2563eb;
+    color: white;
+    align-self: flex-start;
+}
+
+.delete-resource-btn {
+    background: #dc2626;
+    color: white;
+    margin-top: 12px;
+}
+
+.delete-resource-btn:hover {
+    background: #b91c1c;
+}
+
+.resource-admin-form select {
+    width: 100%;
+    height: 40px;
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: normal;
+    box-sizing: border-box;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #333333;
+}
+

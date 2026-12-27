@@ -11,10 +11,26 @@ const {
     createBooking,
     getMyBookings,
     getAllBookings,
-    updateBookingStatus
+    updateBookingStatus,
+    createResource,
+    deleteResource
 } = require("../controllers/resourceController");
 
 router.get("/", verifyToken, getResources);
+// Admin-only resource management
+router.post(
+    "/",
+    verifyToken,
+    authorizeRole("admin"),
+    createResource
+);
+
+router.delete(
+    "/:id",
+    verifyToken,
+    authorizeRole("admin"),
+    deleteResource
+);
 router.post("/book", verifyToken, createBooking);
 router.get("/my", verifyToken, getMyBookings);
 router.get(

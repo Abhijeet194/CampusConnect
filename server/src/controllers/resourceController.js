@@ -301,10 +301,113 @@ const updateBookingStatus = async (req, res) => {
     }
 };
 
+const createResource = async (req, res) => {
+    try {
+        const {
+            name,
+            resource_type,
+            description,
+            location,
+            capacity
+        } = req.body || {};
+
+        if (
+            !name?.trim() ||
+            !resource_type?.trim() ||
+            !description?.trim() ||
+            !location?.trim() ||
+            !Number.isInteger(Number(capacity)) ||
+            Number(capacity) <= 0
+        ) {
+            return res.status(400).json({
+                message: "Please provide valid details for all resource fields."
+            });
+        }
+
+        const { data, error } = await supabase
+            .from("resources")
+            .insert([{
+                name: name.trim(),
+                resource_type: resource_type.trim(),
+                description: description.trim(),
+                location: location.trim(),
+                capacity: Number(capacity),
+                is_available: true
+            }])
+            .select()
+            .single();
+
+        if (error) {
+            throw error;
+        }
+
+        res.status(201).json({
+            message: "Resource added successfully.",
+            resource: data
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
+        });
+    }
+};
+
+const deleteResource = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const { data: bookings, error: bookingError } = await supabase
+            .from("resource_bookings")
+            .select("id")
+            .eq("resource_id", id)
+            .limit(1);
+
+        if (bookingError) {
+            throw bookingError;
+        }
+
+        if (bookings.length > 0) {
+            return res.status(409).json({
+                message: "This resource has booking records and cannot be deleted."
+            });
+        }
+
+        const { data, error } = await supabase
+            .from("resources")
+            .delete()
+            .eq("id", id)
+            .select()
+            .maybeSingle();
+
+        if (error) {
+            throw error;
+        }
+
+        if (!data) {
+            return res.status(404).json({
+                message: "Resource not found."
+            });
+        }
+
+        res.status(200).json({
+            message: "Resource deleted successfully."
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
+        });
+    }
+};
+
+
 module.exports = {
     getResources,
     createBooking,
     getMyBookings,
     getAllBookings,
-    updateBookingStatus
+    updateBookingStatus,
+    createResource,
+    deleteResource
 };

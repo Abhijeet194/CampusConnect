@@ -13,8 +13,10 @@
 }
 
 .events-header h1 {
+    color:#475569;
     font-size: 28px;
     margin-bottom: 8px;
+    margin-top: -10px;
 }
 
 .events-header p {
@@ -27,11 +29,15 @@
     border-radius: 12px;
     margin-bottom: 25px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    width: 90%;          
+    max-width: 700px;   
+    margin: 0 auto 25px auto;
 }
 
 .events-section h2 {
+    text-align: center;
     font-size: 21px;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
     color: #64748b;
 }
 
