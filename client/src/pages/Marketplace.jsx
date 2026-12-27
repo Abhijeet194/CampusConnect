@@ -856,12 +856,16 @@ const handleCancelRentalRequest = async (requestId) => {
             <p className="error-message">{myRequestsError}</p>
         )}
 
-        {!myRequestsLoading && !myRequestsError && myRentalRequests.length === 0 && (
+        {!myRequestsLoading && !myRequestsError && myRentalRequests.filter(
+    (request) => request.status !== "Cancelled"
+).length === 0 && (
             <p className="empty-requests">You haven't requested any rental items yet.</p>
         )}
 
         <div className="incoming-requests-list">
-            {myRentalRequests.map((request) => (
+            {myRentalRequests
+    .filter((request) => request.status !== "Cancelled")
+    .map((request) => (
                 <div className="incoming-request-card my-rental-request-card" key={request.id}>
                     <div className="request-card-top">
                         <h3>{request.marketplace_listings?.title || "Rental Item"}</h3>
