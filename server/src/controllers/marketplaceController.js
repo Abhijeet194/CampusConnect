@@ -451,7 +451,7 @@ const permanentlyDeleteListing = async (req, res) => {
         // Verify listing ownership
         const { data: listing, error: listingError } = await supabase
             .from("marketplace_listings")
-            .select("id, listing_type, status, image_url")
+            .select("id, title, price, listing_type, status, image_url")
             .eq("id", req.params.id)
             .eq("seller_id", req.user.id)
             .maybeSingle();
@@ -476,75 +476,87 @@ const permanentlyDeleteListing = async (req, res) => {
             });
         }
 
-        // Check purchase history
-        const { data: purchaseHistory, error: purchaseError } = await supabase
+// Fetch purchase and rental history simultaneously
+const [purchaseResult, rentalResult] = await Promise.all([
+    supabase
+        .from("purchase_requests")
+        .select("id, status")
+        .eq("listing_id", req.params.id),
+
+    supabase
+        .from("rental_requests")
+        .select("id, status")
+        .eq("listing_id", req.params.id)
+]);
+
+if (purchaseResult.error) throw purchaseResult.error;
+if (rentalResult.error) throw rentalResult.error;
+
+const purchaseHistory = purchaseResult.data || [];
+const rentalHistory = rentalResult.data || [];
+
+// Check pending purchase requests
+const hasPendingPurchase = purchaseHistory.some(
+    request => request.status === "Pending"
+);
+
+if (hasPendingPurchase) {
+    return res.status(400).json({
+        message: "Cannot delete this listing while a pending purchase request exists."
+    });
+}
+
+// Validate rental history
+if (rentalHistory.length > 0) {
+    if (listing.listing_type !== "Rent") {
+        return res.status(400).json({
+            message: "Cannot permanently delete this listing because rental history exists."
+        });
+    }
+
+    const hasActiveRequest = rentalHistory.some(
+        request => ["Pending", "Approved"].includes(request.status)
+    );
+
+    if (hasActiveRequest) {
+        return res.status(400).json({
+            message: "Cannot delete this listing because an active rental request exists."
+        });
+    }
+}
+
+// Preserve and detach purchase/rental history simultaneously
+const updateOperations = [];
+
+if (purchaseHistory.length > 0) {
+    updateOperations.push(
+        supabase
             .from("purchase_requests")
-            .select("id, status")
-            .eq("listing_id", req.params.id);
+            .update({
+                listing_title_snapshot: listing.title,
+                listing_price_snapshot: listing.price,
+                listing_type_snapshot: listing.listing_type,
+                listing_id: null
+            })
+            .eq("listing_id", req.params.id)
+    );
+}
 
-        if (purchaseError) throw purchaseError;
-
-        if (isSoldSale) {
-            // Do not delete while a purchase request is still pending
-            const hasPendingPurchase = purchaseHistory.some(
-                (request) => request.status === "Pending"
-            );
-
-            if (hasPendingPurchase) {
-                return res.status(400).json({
-                    message: "Cannot delete this listing while a pending purchase request exists."
-                });
-            }
-
-            // Preserve purchase history by detaching it from the listing
-            if (purchaseHistory.length > 0) {
-                const { error: detachPurchaseError } = await supabase
-                    .from("purchase_requests")
-                    .update({ listing_id: null })
-                    .eq("listing_id", req.params.id);
-
-                if (detachPurchaseError) throw detachPurchaseError;
-            }
-        } else if (purchaseHistory.length > 0) {
-            return res.status(400).json({
-                message: "Cannot permanently delete this listing because purchase history exists."
-            });
-        }
-
-        // Check rental history
-        const { data: rentalHistory, error: rentalError } = await supabase
+if (rentalHistory.length > 0) {
+    updateOperations.push(
+        supabase
             .from("rental_requests")
-            .select("id, status")
-            .eq("listing_id", req.params.id);
+            .update({ listing_id: null })
+            .eq("listing_id", req.params.id)
+            .in("status", ["Cancelled", "Rejected", "Returned"])
+    );
+}
 
-        if (rentalError) throw rentalError;
+const updateResults = await Promise.all(updateOperations);
 
-        if (rentalHistory.length > 0) {
-            if (listing.listing_type !== "Rent") {
-                return res.status(400).json({
-                    message: "Cannot permanently delete this listing because rental history exists."
-                });
-            }
-
-            const hasActiveRequest = rentalHistory.some(
-                (request) => ["Pending", "Approved"].includes(request.status)
-            );
-
-            if (hasActiveRequest) {
-                return res.status(400).json({
-                    message: "Cannot delete this listing because an active rental request exists."
-                });
-            }
-
-            // Preserve historical rental records
-            const { error: detachRentalError } = await supabase
-                .from("rental_requests")
-                .update({ listing_id: null })
-                .eq("listing_id", req.params.id)
-                .in("status", ["Cancelled", "Rejected", "Returned"]);
-
-            if (detachRentalError) throw detachRentalError;
-        }
+for (const result of updateResults) {
+    if (result.error) throw result.error;
+}
 
         // Permanently delete the listing
         const { data, error } = await supabase

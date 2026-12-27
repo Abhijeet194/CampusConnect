@@ -116,8 +116,21 @@ const getMyPurchaseRequests = async (req, res) => {
 
         if (error) throw error;
 
+        const requestsWithListingDetails = (data || []).map((request) => ({
+            ...request,
+            marketplace_listings: request.marketplace_listings || (
+                request.listing_title_snapshot
+                    ? {
+                title: request.listing_title_snapshot,
+                price: request.listing_price_snapshot,
+                listing_type: request.listing_type_snapshot
+                    }
+                    : null
+            )
+        }));
+
         return res.status(200).json({
-            requests: data
+            requests: requestsWithListingDetails
         });
 
     } catch (error) {
@@ -155,8 +168,21 @@ const getPurchaseRequestHistory = async (req, res) => {
 
         if (error) throw error;
 
+        const requestsWithListingDetails = (data || []).map((request) => ({
+            ...request,
+            marketplace_listings: request.marketplace_listings || (
+                request.listing_title_snapshot
+                    ? {
+                title: request.listing_title_snapshot,
+                price: request.listing_price_snapshot,
+                listing_type: request.listing_type_snapshot
+                    }
+                    : null
+            )
+        }));
+
         return res.status(200).json({
-            requests: data
+            requests: requestsWithListingDetails
         });
 
     } catch (error) {
