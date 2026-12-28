@@ -4,6 +4,7 @@ import "../styles/events.css";
 import Sidebar from "../components/Sidebar";
 
 function Events() {
+    const API_URL = import.meta.env.VITE_API_URL;
     const [events, setEvents] = useState([]);
     const [myEvents, setMyEvents] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -27,7 +28,7 @@ function Events() {
     const fetchEvents = useCallback(async () => {
         try {
             const response = await fetch(
-                "http://localhost:5000/api/events",
+                `${API_URL}/api/events`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -47,12 +48,12 @@ function Events() {
         } finally {
             setLoading(false);
         }
-    }, [token]);
+    }, [API_URL, token]);
 
     const fetchMyEvents = useCallback(async () => {
     try {
         const response = await fetch(
-            "http://localhost:5000/api/events/my",
+            `${API_URL}/api/events/my`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -70,7 +71,7 @@ function Events() {
     } catch (error) {
         setMessage(error.message);
     }
-}, [token]);
+}, [API_URL, token]);
 
     useEffect(() => {
     fetchEvents();
@@ -93,7 +94,7 @@ function Events() {
 
         try {
             const response = await fetch(
-                "http://localhost:5000/api/events",
+                `${API_URL}/api/events`,
                 {
                     method: "POST",
                     headers: {

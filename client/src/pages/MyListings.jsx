@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import "../styles/marketplace.css";
 
 function MyListings() {
+    const API_URL = import.meta.env.VITE_API_URL;
     const navigate = useNavigate();
 
     const [myListings, setMyListings] = useState([]);
@@ -17,7 +18,7 @@ function MyListings() {
                 const token = sessionStorage.getItem("token");
 
                 const response = await fetch(
-                    "http://localhost:5000/api/marketplace/my",
+                    `${API_URL}/api/marketplace/my`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`
@@ -41,7 +42,7 @@ function MyListings() {
         };
 
         fetchMyListings();
-    }, []);
+    }, [API_URL]);
 
     useEffect(() => {
     const fetchRequestCounts = async () => {
@@ -49,10 +50,10 @@ function MyListings() {
             const token = sessionStorage.getItem("token");
 
             const [purchaseResponse, rentalResponse] = await Promise.all([
-                fetch("http://localhost:5000/api/purchases/incoming", {
+                fetch(`${API_URL}/api/purchases/incoming`, {
                     headers: { Authorization: `Bearer ${token}` }
                 }),
-                fetch("http://localhost:5000/api/rentals/incoming", {
+                fetch(`${API_URL}/api/rentals/incoming`, {
                     headers: { Authorization: `Bearer ${token}` }
                 })
             ]);
@@ -82,7 +83,7 @@ function MyListings() {
     };
 
     fetchRequestCounts();
-}, []);
+}, [API_URL]);
 
     const handleRemoveListing = async (listingId) => {
     if (!window.confirm("Are you sure you want to remove this listing?")) {
@@ -93,7 +94,7 @@ function MyListings() {
         const token = sessionStorage.getItem("token");
 
         const response = await fetch(
-            `http://localhost:5000/api/marketplace/${listingId}`,
+            `${API_URL}/api/marketplace/${listingId}`,
             {
                 method: "DELETE",
                 headers: {
@@ -134,7 +135,7 @@ const handleResellListing = async (listingId) => {
         const token = sessionStorage.getItem("token");
 
         const response = await fetch(
-            `http://localhost:5000/api/marketplace/${listingId}/resell`,
+            `${API_URL}/api/marketplace/${listingId}/resell`,
             {
                 method: "PATCH",
                 headers: {
@@ -175,7 +176,7 @@ const handlePermanentDelete = async (listingId) => {
         const token = sessionStorage.getItem("token");
 
         const response = await fetch(
-            `http://localhost:5000/api/marketplace/${listingId}/permanent`,
+            `${API_URL}/api/marketplace/${listingId}/permanent`,
             {
                 method: "DELETE",
                 headers: {

@@ -4,6 +4,7 @@ import Sidebar from "../components/Sidebar";
 import "../styles/editProfile.css";
 
 function EditProfile() {
+    const API_URL = import.meta.env.VITE_API_URL;
     const navigate = useNavigate();
     const user = JSON.parse(sessionStorage.getItem("user"));
 
@@ -18,7 +19,7 @@ function EditProfile() {
         const token = sessionStorage.getItem("token");
 
         const response = await fetch(
-            "http://localhost:5000/api/auth/profile",
+            `${API_URL}/api/auth/profile`,
             {
                 method: "PATCH",
                 headers: {

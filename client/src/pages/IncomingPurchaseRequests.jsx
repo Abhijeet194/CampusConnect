@@ -4,6 +4,7 @@ import "../styles/marketplace.css";
 import { useNavigate } from "react-router-dom";
 
 function IncomingPurchaseRequests() {
+    const API_URL = import.meta.env.VITE_API_URL;
     const navigate = useNavigate();
     const [requests, setRequests] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -21,7 +22,7 @@ function IncomingPurchaseRequests() {
 
     try {
     const response = await fetch(
-        `http://localhost:5000/api/purchases/${requestId}/status`,
+        `${API_URL}/api/purchases/${requestId}/status`,
         {
             method: "PATCH",
             headers: {
@@ -70,7 +71,7 @@ function IncomingPurchaseRequests() {
     const fetchRequests = async () => {
         try {
             const response = await fetch(
-                "http://localhost:5000/api/purchases/incoming",
+                `${API_URL}/api/purchases/incoming`,
                 {
                     headers: {
                         Authorization: `Bearer ${sessionStorage.getItem("token")}`
@@ -93,7 +94,7 @@ function IncomingPurchaseRequests() {
     };
 
     fetchRequests();
-}, []);
+}, [API_URL]);
 
     return (
     <div className="marketplace-container">

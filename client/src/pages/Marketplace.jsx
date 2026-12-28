@@ -4,6 +4,7 @@ import "../styles/marketplace.css";
 import Sidebar from "../components/Sidebar";
 
 function Marketplace() {
+    const API_URL = import.meta.env.VITE_API_URL;
     const user = JSON.parse(sessionStorage.getItem("user") || "{}");
 
     const [activeTab, setActiveTab] = useState("All");
@@ -67,10 +68,10 @@ useEffect(() => {
             const token = sessionStorage.getItem("token");
 
             const [purchaseResponse, rentalResponse] = await Promise.all([
-                fetch("http://localhost:5000/api/purchases/incoming", {
+                fetch(`${API_URL}/api/purchases/incoming`, {
                     headers: { Authorization: `Bearer ${token}` }
                 }),
-                fetch("http://localhost:5000/api/rentals/incoming", {
+                fetch(`${API_URL}/api/rentals/incoming`, {
                     headers: { Authorization: `Bearer ${token}` }
                 })
             ]);
@@ -99,7 +100,7 @@ useEffect(() => {
     };
 
     fetchIncomingRequestCounts();
-}, [user?.role]);
+}, [API_URL, user?.role]);
 
 useEffect(() => {
     const fetchListings = async () => {
@@ -107,7 +108,7 @@ useEffect(() => {
             const token = sessionStorage.getItem("token");
 
             const response = await fetch(
-                "http://localhost:5000/api/marketplace",
+                `${API_URL}/api/marketplace`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -130,7 +131,7 @@ useEffect(() => {
     };
 
     fetchListings();
-}, []);
+}, [API_URL]);
 
 useEffect(() => {
     const fetchMyListings = async () => {
@@ -143,7 +144,7 @@ useEffect(() => {
             const token = sessionStorage.getItem("token");
 
             const response = await fetch(
-                "http://localhost:5000/api/marketplace/my",
+                `${API_URL}/api/marketplace/my`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -167,7 +168,7 @@ useEffect(() => {
     };
 
     fetchMyListings();
-}, []);
+}, [API_URL, user?.role]);
 
 useEffect(() => {
     const fetchMyRentalRequests = async () => {
@@ -180,7 +181,7 @@ useEffect(() => {
             const token = sessionStorage.getItem("token");
 
             const response = await fetch(
-                "http://localhost:5000/api/rentals/my",
+                `${API_URL}/api/rentals/my`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -204,7 +205,7 @@ useEffect(() => {
     };
 
     fetchMyRentalRequests();
-}, []);
+}, [API_URL, user?.role]);
 
 useEffect(() => {
     const fetchMyPurchaseRequests = async () => {
@@ -217,7 +218,7 @@ useEffect(() => {
             const token = sessionStorage.getItem("token");
 
             const response = await fetch(
-                "http://localhost:5000/api/purchases/my",
+                `${API_URL}/api/purchases/my`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -243,7 +244,7 @@ useEffect(() => {
     };
 
     fetchMyPurchaseRequests();
-}, []);
+}, [API_URL, user?.role]);
 
 const fetchPurchaseHistory = async () => {
     setHistoryLoading(true);
@@ -253,7 +254,7 @@ const fetchPurchaseHistory = async () => {
         const token = sessionStorage.getItem("token");
 
         const response = await fetch(
-            "http://localhost:5000/api/purchases/history",
+            `${API_URL}/api/purchases/history`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -286,7 +287,7 @@ const fetchRentalHistory = async () => {
         const token = sessionStorage.getItem("token");
 
         const response = await fetch(
-            "http://localhost:5000/api/rentals/my/history",
+            `${API_URL}/api/rentals/my/history`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -318,7 +319,7 @@ const handleArchivePurchaseRequest = async (requestId) => {
         const token = sessionStorage.getItem("token");
 
         const response = await fetch(
-            `http://localhost:5000/api/purchases/${requestId}/archive`,
+            `${API_URL}/api/purchases/${requestId}/archive`,
             {
                 method: "PATCH",
                 headers: {
@@ -359,7 +360,7 @@ const handleArchiveRentalRequest = async (requestId) => {
         const token = sessionStorage.getItem("token");
 
         const response = await fetch(
-            `http://localhost:5000/api/rentals/${requestId}/archive`,
+            `${API_URL}/api/rentals/${requestId}/archive`,
             {
                 method: "PATCH",
                 headers: {
@@ -419,7 +420,7 @@ const handleCreateListing = async (e) => {
             imageFormData.append("image", selectedImage);
 
             const uploadResponse = await fetch(
-                "http://localhost:5000/api/marketplace/upload-image",
+                `${API_URL}/api/marketplace/upload-image`,
                 {
                     method: "POST",
                     headers: {
@@ -449,7 +450,7 @@ const handleCreateListing = async (e) => {
         };
 
         const response = await fetch(
-            "http://localhost:5000/api/marketplace",
+            `${API_URL}/api/marketplace`,
             {
                 method: "POST",
                 headers: {
@@ -468,7 +469,7 @@ const handleCreateListing = async (e) => {
 
         // Refresh listings
         const refreshResponse = await fetch(
-            "http://localhost:5000/api/marketplace",
+            `${API_URL}/api/marketplace`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -529,7 +530,7 @@ const handleRentalRequest = async (e) => {
         const token = sessionStorage.getItem("token");
 
         const response = await fetch(
-            "http://localhost:5000/api/rentals",
+            `${API_URL}/api/rentals`,
             {
                 method: "POST",
                 headers: {
@@ -553,7 +554,7 @@ const handleRentalRequest = async (e) => {
 
         // Refresh My Rental Requests
         const requestsResponse = await fetch(
-            "http://localhost:5000/api/rentals/my",
+            `${API_URL}/api/rentals/my`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -595,7 +596,7 @@ const handlePurchaseRequest = async (e) => {
         const token = sessionStorage.getItem("token");
 
         const response = await fetch(
-            "http://localhost:5000/api/purchases",
+            `${API_URL}/api/purchases`,
             {
                 method: "POST",
                 headers: {
@@ -617,7 +618,7 @@ const handlePurchaseRequest = async (e) => {
 
         // Refresh buyer's purchase requests
         const requestsResponse = await fetch(
-            "http://localhost:5000/api/purchases/my",
+            `${API_URL}/api/purchases/my`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -656,7 +657,7 @@ const handleCancelPurchaseRequest = async (requestId) => {
         const token = sessionStorage.getItem("token");
 
         const response = await fetch(
-            `http://localhost:5000/api/purchases/${requestId}/cancel`,
+            `${API_URL}/api/purchases/${requestId}/cancel`,
             {
                 method: "PATCH",
                 headers: {
@@ -693,7 +694,7 @@ const handleRemoveListing = async (listingId) => {
         const token = sessionStorage.getItem("token");
 
         const response = await fetch(
-            `http://localhost:5000/api/marketplace/${listingId}`,
+            `${API_URL}/api/marketplace/${listingId}`,
             {
                 method: "DELETE",
                 headers: {
@@ -730,7 +731,7 @@ const handleCancelRentalRequest = async (requestId) => {
         const token = sessionStorage.getItem("token");
 
         const response = await fetch(
-            `http://localhost:5000/api/rentals/${requestId}/cancel`,
+            `${API_URL}/api/rentals/${requestId}/cancel`,
             {
                 method: "PATCH",
                 headers: {

@@ -4,6 +4,7 @@ import "../styles/adminDashboard.css";
 import Sidebar from "../components/Sidebar";
 
 function AdminDashboard() {
+    const API_URL = import.meta.env.VITE_API_URL;
     const [complaints, setComplaints] = useState([]);
     const [bookings, setBookings] = useState([]);
     const [events, setEvents] = useState([]);
@@ -19,9 +20,9 @@ function AdminDashboard() {
     const fetchData = useCallback(async () => {
         try {
             const responses = await Promise.all([
-                fetch("http://localhost:5000/api/complaints/all", { headers }),
-                fetch("http://localhost:5000/api/resources/all", { headers }),
-                fetch("http://localhost:5000/api/events", { headers })
+                fetch(`${API_URL}/api/complaints/all`, { headers }),
+                fetch(`${API_URL}/api/resources/all`, { headers }),
+                fetch(`${API_URL}/api/events`, { headers })
             ]);
 
             const data = await Promise.all(
@@ -50,7 +51,7 @@ function AdminDashboard() {
     const updateComplaint = async (id, status) => {
         try {
             const response = await fetch(
-                `http://localhost:5000/api/complaints/${id}/status`,
+                `${API_URL}/api/complaints/${id}/status`,
                 {
                     method: "PATCH",
                     headers: {
@@ -76,7 +77,7 @@ function AdminDashboard() {
     const updateBooking = async (id, status) => {
         try {
             const response = await fetch(
-                `http://localhost:5000/api/resources/${id}/status`,
+                `${API_URL}/api/resources/${id}/status`,
                 {
                     method: "PATCH",
                     headers: {

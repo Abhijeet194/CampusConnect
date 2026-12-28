@@ -4,6 +4,7 @@ import "../styles/lostFound.css";
 import Sidebar from "../components/Sidebar";
 
 function LostFound() {
+    const API_URL = import.meta.env.VITE_API_URL;
     const [items, setItems] = useState([]);
     const [myItems, setMyItems] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -25,10 +26,10 @@ function LostFound() {
     const fetchItems = useCallback(async () => {
         try {
             const [allResponse, myResponse] = await Promise.all([
-                fetch("http://localhost:5000/api/lost-found", {
+                fetch(`${API_URL}/api/lost-found`, {
                     headers: { Authorization: `Bearer ${token}` }
                 }),
-                fetch("http://localhost:5000/api/lost-found/my", {
+                fetch(`${API_URL}/api/lost-found/my`, {
                     headers: { Authorization: `Bearer ${token}` }
                 })
             ]);
@@ -47,7 +48,7 @@ function LostFound() {
         } finally {
             setLoading(false);
         }
-        }, [token]);
+        }, [API_URL, token]);
 
     useEffect(() => {
     fetchItems();
@@ -89,7 +90,7 @@ const handleSubmit = async (e) => {
             imageFormData.append("image", imageFile);
 
             const uploadResponse = await fetch(
-                "http://localhost:5000/api/lost-found/upload-image",
+                `${API_URL}/api/lost-found/upload-image`,
                 {
                     method: "POST",
                     headers: {
@@ -112,7 +113,7 @@ const handleSubmit = async (e) => {
 
         // Submit report
         const response = await fetch(
-            "http://localhost:5000/api/lost-found",
+            `${API_URL}/api/lost-found`,
             {
                 method: "POST",
                 headers: {
@@ -165,7 +166,7 @@ const handleSubmit = async (e) => {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/lost-found/${id}`,
+            `${API_URL}/api/lost-found/${id}`,
             {
                 method: "DELETE",
                 headers: {

@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import "../styles/auth.css";
 
 function Register() {
+  const API_URL = import.meta.env.VITE_API_URL;
   const [full_name, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [mobile_number, setMobileNumber] = useState("");
@@ -25,7 +26,7 @@ function Register() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/register",
+        `${API_URL}/api/auth/register`,
         {
           method: "POST",
           headers: {

@@ -5,6 +5,7 @@ import "../styles/marketplace.css";
 import "../styles/incomingPurchaseRequests.css";
 
 function IncomingRentalRequests() {
+    const API_URL = import.meta.env.VITE_API_URL;
     const navigate = useNavigate();
 
     const [incomingRequests, setIncomingRequests] = useState([]);
@@ -17,7 +18,7 @@ function IncomingRentalRequests() {
                 const token = sessionStorage.getItem("token");
 
                 const response = await fetch(
-                    "http://localhost:5000/api/rentals/incoming",
+                    `${API_URL}/api/rentals/incoming`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`
@@ -43,14 +44,14 @@ function IncomingRentalRequests() {
         };
 
         fetchIncomingRequests();
-    }, []);
+    }, [API_URL]);
 
     const handleRentalStatus = async (requestId, status) => {
         try {
             const token = sessionStorage.getItem("token");
 
             const response = await fetch(
-                `http://localhost:5000/api/rentals/${requestId}/status`,
+                `${API_URL}/api/rentals/${requestId}/status`,
                 {
                     method: "PATCH",
                     headers: {
@@ -89,7 +90,7 @@ function IncomingRentalRequests() {
             const token = sessionStorage.getItem("token");
 
             const response = await fetch(
-                `http://localhost:5000/api/rentals/${requestId}/return`,
+                `${API_URL}/api/rentals/${requestId}/return`,
                 {
                     method: "PATCH",
                     headers: {

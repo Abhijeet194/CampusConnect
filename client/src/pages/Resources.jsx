@@ -4,6 +4,7 @@ import "../styles/resources.css";
 import Sidebar from "../components/Sidebar";
 
 function Resources() {
+    const API_URL = import.meta.env.VITE_API_URL;
     const [resources, setResources] = useState([]);
     const [bookings, setBookings] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -32,12 +33,12 @@ function Resources() {
     const fetchData = useCallback(async () => {
         try {
             const [resourceResponse, bookingResponse] = await Promise.all([
-                fetch("http://localhost:5000/api/resources", {
+                fetch(`${API_URL}/api/resources`, {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }
                 }),
-                fetch("http://localhost:5000/api/resources/my", {
+                fetch(`${API_URL}/api/resources/my`, {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }
@@ -58,7 +59,7 @@ function Resources() {
         } finally {
             setLoading(false);
         }
-        }, [token]);
+        }, [API_URL, token]);
 
     useEffect(() => {
     fetchData();
@@ -81,7 +82,7 @@ const handleAddResource = async (e) => {
     e.preventDefault();
 
     try {
-        const response = await fetch("http://localhost:5000/api/resources", {
+        const response = await fetch(`${API_URL}/api/resources`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -123,7 +124,7 @@ const handleDeleteResource = async (resourceId) => {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/resources/${resourceId}`,
+            `${API_URL}/api/resources/${resourceId}`,
             {
                 method: "DELETE",
                 headers: {
@@ -153,7 +154,7 @@ const handleDeleteResource = async (resourceId) => {
 
         try {
             const response = await fetch(
-                "http://localhost:5000/api/resources/book",
+                `${API_URL}/api/resources/book`,
                 {
                     method: "POST",
                     headers: {

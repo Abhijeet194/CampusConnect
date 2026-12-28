@@ -1,10 +1,10 @@
-
 import { useEffect, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import "../styles/complaints.css";
 import Sidebar from "../components/Sidebar";
 
 function Complaints() {
+    const API_URL = import.meta.env.VITE_API_URL;
     const [complaints, setComplaints] = useState([]);
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
@@ -17,7 +17,7 @@ function Complaints() {
     const fetchComplaints = useCallback(async () => {
         try {
             const response = await fetch(
-                "http://localhost:5000/api/complaints/my",
+                `${API_URL}/api/complaints/my`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -35,7 +35,7 @@ function Complaints() {
         } catch {
     setMessage("Server connection failed");
 }
-    }, [token]);
+    }, [API_URL, token]);
 
     useEffect(() => {
     fetchComplaints();
@@ -48,7 +48,7 @@ function Complaints() {
 
         try {
             const response = await fetch(
-                "http://localhost:5000/api/complaints",
+                `${API_URL}/api/complaints`,
                 {
                     method: "POST",
                     headers: {
