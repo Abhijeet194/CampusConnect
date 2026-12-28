@@ -192,3 +192,11 @@
 :root[data-theme="dark"] .complaint-form-card textarea::placeholder {
     color: #9ca3af;
 }
+
+@media (max-width: 600px) {
+    .complaints-container .back-link {
+        position: static;
+        display: inline-block;
+        margin: 15px 0 20px;
+    }
+}

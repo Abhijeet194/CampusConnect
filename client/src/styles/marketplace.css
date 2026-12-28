@@ -242,6 +242,8 @@
 .listing-details h3 {
     font-size: 19px;
     margin-bottom: 8px;
+    color: #1e293b;
+    font-weight: 600;
 }
 
 .listing-details p {
@@ -280,6 +282,21 @@
     .marketplace-grid {
         grid-template-columns: 1fr;
     }
+@media (max-width: 600px) {
+    .marketplace-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .marketplace-grid .listing-card .listing-image,
+    .marketplace-grid .listing-card .listing-image-placeholder {
+        height: 165px;
+    }
+
+    .marketplace-grid .listing-details {
+        padding: 0 12px 10px;
+    }
+}
 }
 
 /* Add Listing Modal */
@@ -1223,6 +1240,33 @@
 :root[data-theme="dark"] .listing-modal .listing-image-placeholder {
     background: #30363d;
     color: #d1d5db;
+}
+
+@media (max-width: 600px) {
+    .marketplace-container .back-link {
+        position: static;
+        display: inline-block;
+        margin: 10px 0 20px;
+    }
+
+    .my-listings-header {
+        transform: none;
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 700px) {
+    .marketplace-layout .sidebar nav a {
+        padding: 9px;
+        font-size: 13px;
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 36px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
 }
 
 

@@ -204,3 +204,11 @@
     background: #1e3a5f;
     color: #93c5fd;
 }
+
+@media (max-width: 600px) {
+    .events-page .back-link {
+        position: static;
+        display: inline-block;
+        margin: 15px 0 20px;
+    }
+}

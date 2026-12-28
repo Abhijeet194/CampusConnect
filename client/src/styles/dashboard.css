@@ -103,35 +103,70 @@
   background: #dc2626;
 }
 
-/* Mobile */
+/* Mobile Responsive */
 @media (max-width: 700px) {
-  .sidebar {
-    width: 180px;
-  }
+    .dashboard-layout {
+        flex-direction: column;
+    }
 
-  .dashboard-main {
-    padding: 18px;
-  }
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
 
-  .dashboard-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+    .sidebar h2 {
+        margin-bottom: 15px;
+    }
+
+    .sidebar nav {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .sidebar nav a {
+    padding: 9px;
+    font-size: 13px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
-@media (max-width: 480px) {
-  .dashboard-layout {
-    flex-direction: column;
-  }
+    .dashboard-main {
+        padding: 18px;
+        width: 100%;
+        box-sizing: border-box;
+    }
 
-  .sidebar {
-    width: 100%;
-  }
+    .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 
-  .sidebar nav {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .dashboard-card {
+        width: 100%;
+        height: auto;
+        min-height: 180px;
+    }
+
+    .logout-button {
+        position: static;
+        margin: 10px auto;
+        display: block;
+    }
+    .sidebar nav a.sidebar-marketplace-link {
+    gap: 6px;
+    }
 }
 
 .edit-profile-btn {

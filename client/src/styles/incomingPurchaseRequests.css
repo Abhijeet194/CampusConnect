@@ -241,3 +241,17 @@
 :root[data-theme="dark"] .incoming-request-card .request-renter strong {
     color: #ffffff !important;
 }
+
+@media (max-width: 600px) {
+    .incoming-requests-header,
+    .incoming-rental-header {
+        transform: none;
+        margin-top: 15px;
+    }
+
+    .incoming-requests-page .back-link {
+        position: static !important;
+        display: inline-block;
+        margin: 10px 0 20px;
+    }
+}

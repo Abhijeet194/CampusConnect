@@ -331,3 +331,11 @@
 :root[data-theme="dark"] .lost-found-item-image {
     border-color: #30363d;
 }
+
+@media (max-width: 600px) {
+    .lost-found-page .back-link {
+        position: static;
+        display: inline-block;
+        margin: 15px 0 20px;
+    }
+}
