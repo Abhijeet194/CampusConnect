@@ -53,8 +53,8 @@
 
 /* Preserve Original Sidebar Colors in Dark Mode */
 :root[data-theme="dark"] .sidebar {
-    background-color: #172554 !important;
-    border-color: transparent;
+    background-color: #161b22 !important;
+    border-color: #30363d;
 }
 
 :root[data-theme="dark"] .sidebar h2 {
@@ -66,8 +66,8 @@
 }
 
 :root[data-theme="dark"] .sidebar nav a.active {
-    background-color: #1e3a8a;
-    color: white !important;
+    background-color: #30363d;
+    color: #ffffff !important;
 }
 
 :root[data-theme="dark"] .sidebar nav a:hover {
