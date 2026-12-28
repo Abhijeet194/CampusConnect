@@ -5,13 +5,13 @@ import "../styles/sidebar.css";
 function Sidebar() {
     const user = JSON.parse(sessionStorage.getItem("user") || "{}");
     const [theme, setTheme] = useState(
-    localStorage.getItem("campusconnect-theme") || "light"
+    localStorage.getItem(`campusconnect-theme-${user.id}`) || "light"
 );
 
 useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("campusconnect-theme", theme);
-}, [theme]);
+    localStorage.setItem(`campusconnect-theme-${user.id}`, theme);
+}, [theme, user.id]);
     const [hasMarketplaceNotification, setHasMarketplaceNotification] = useState(false);
     const location = useLocation();
     const [hasLostFoundNotification, setHasLostFoundNotification] = useState(false);
