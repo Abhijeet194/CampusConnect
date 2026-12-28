@@ -162,3 +162,57 @@
 .priority-normal {
     color: blue;
 }
+
+/* Admin Dashboard Dark Mode */
+:root[data-theme="dark"] .admin-page {
+    background: #161b22;
+    color: #d1d5db;
+}
+
+:root[data-theme="dark"] .admin-header h1,
+:root[data-theme="dark"] .admin-section h2,
+:root[data-theme="dark"] .admin-item h3 {
+    color: #f3f4f6;
+}
+
+:root[data-theme="dark"] .admin-header p,
+:root[data-theme="dark"] .admin-item p {
+    color: #9ca3af;
+}
+
+:root[data-theme="dark"] .admin-stat-card,
+:root[data-theme="dark"] .admin-section {
+    background: #21262d;
+    color: #d1d5db;
+}
+
+:root[data-theme="dark"] .admin-stat-card h3 {
+    color: #93c5fd;
+}
+
+:root[data-theme="dark"] .admin-stat-card p {
+    color: #9ca3af;
+}
+
+:root[data-theme="dark"] .admin-item {
+    border-color: #30363d;
+}
+
+:root[data-theme="dark"] .admin-item select {
+    background: #161b22;
+    color: #f3f4f6;
+    border-color: #475569;
+}
+
+:root[data-theme="dark"] .admin-message {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+:root[data-theme="dark"] .priority-high {
+    color: #f87171;
+}
+
+:root[data-theme="dark"] .priority-normal {
+    color: #60a5fa;
+}
