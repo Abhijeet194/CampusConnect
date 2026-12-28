@@ -121,16 +121,19 @@
 }
 
 @media (max-width: 600px) {
-    .sidebar-marketplace-link {
+    .sidebar nav a.sidebar-marketplace-link,
+    .sidebar nav a.sidebar-marketplace-link.active {
         position: relative;
         padding-right: 24px !important;
+        box-sizing: border-box;
     }
 
-    .sidebar-notification-dot {
+    .sidebar nav a.sidebar-marketplace-link .sidebar-notification-dot {
         position: absolute;
         right: 8px;
         top: 50%;
         transform: translateY(-50%);
+        margin: 0;
     }
 }
 

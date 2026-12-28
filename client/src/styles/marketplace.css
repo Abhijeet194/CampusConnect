@@ -1256,19 +1256,34 @@
 }
 
 @media (max-width: 700px) {
+    .marketplace-layout .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+
     .marketplace-layout .sidebar nav a {
-        padding: 9px;
+        padding: 9px !important;
         font-size: 13px;
         box-sizing: border-box;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         min-height: 36px;
+        width: auto;
+        flex: 0 0 auto;
         white-space: nowrap;
-        flex-shrink: 0;
+    }
+
+    .marketplace-layout .sidebar {
+    padding: 15px 18px;
+    }
+
+    .marketplace-layout .sidebar h2 {
+    margin-bottom: 15px;
     }
 }
-
 
 
 
