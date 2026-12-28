@@ -232,3 +232,12 @@
     text-overflow: ellipsis;
     min-width: 0;
 }
+
+/* Incoming Request Cards - Dark Mode */
+:root[data-theme="dark"] .incoming-request-card .request-renter {
+    color: #f3f4f6 !important;
+}
+
+:root[data-theme="dark"] .incoming-request-card .request-renter strong {
+    color: #ffffff !important;
+}
