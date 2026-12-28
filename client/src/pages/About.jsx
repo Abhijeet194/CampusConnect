@@ -28,6 +28,7 @@ function About() {
                         <li>Resource and facility booking</li>
                         <li>Lost and Found reporting</li>
                         <li>Campus event management</li>
+                        <li>Campus marketplace</li>
                     </ul>
                 </div>
 
