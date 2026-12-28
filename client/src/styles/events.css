@@ -148,3 +148,59 @@
         align-items: flex-start;
     }
 }
+
+/* Dark Mode - Campus Events */
+
+/* Main section */
+:root[data-theme="dark"] .events-section {
+    background: #21262d;
+    color: #d1d5db;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Headings */
+:root[data-theme="dark"] .events-header h1,
+:root[data-theme="dark"] .events-section h2,
+:root[data-theme="dark"] .event-card h3 {
+    color: #f3f4f6;
+}
+
+/* Descriptions and details */
+:root[data-theme="dark"] .events-header p,
+:root[data-theme="dark"] .event-card p,
+:root[data-theme="dark"] .event-details {
+    color: #9ca3af;
+}
+
+/* Event cards */
+:root[data-theme="dark"] .event-card {
+    background: #21262d;
+    border-color: #30363d;
+    color: #d1d5db;
+}
+
+/* Form labels */
+:root[data-theme="dark"] .event-form label {
+    color: #d1d5db;
+}
+
+/* Form controls */
+:root[data-theme="dark"] .event-form input,
+:root[data-theme="dark"] .event-form select,
+:root[data-theme="dark"] .event-form textarea {
+    background: #161b22;
+    color: #f3f4f6;
+    border-color: #475569;
+}
+
+/* Placeholders */
+:root[data-theme="dark"] .event-form input::placeholder,
+:root[data-theme="dark"] .event-form textarea::placeholder {
+    color: #9ca3af;
+}
+
+/* Event category badge */
+:root[data-theme="dark"] .event-category {
+    background: #1e3a5f;
+    color: #93c5fd;
+}

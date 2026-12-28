@@ -99,3 +99,43 @@
         flex-direction: column;
     }
 }
+
+/* Dark Mode - Edit Profile */
+
+:root[data-theme="dark"] .edit-profile-card {
+    background: #21262d;
+    color: #d1d5db;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-theme="dark"] .dashboard-header h1 {
+    color: #f3f4f6;
+}
+
+:root[data-theme="dark"] .edit-profile-form label {
+    color: #d1d5db;
+}
+
+:root[data-theme="dark"] .edit-profile-form input {
+    background: #161b22;
+    color: #f3f4f6;
+    border-color: #475569;
+}
+
+:root[data-theme="dark"] .edit-profile-form input::placeholder {
+    color: #9ca3af;
+}
+
+:root[data-theme="dark"] .edit-profile-form input:disabled {
+    background: #30363d;
+    color: #9ca3af;
+}
+
+:root[data-theme="dark"] .cancel-profile-btn {
+    background: #30363d;
+    color: #f3f4f6;
+}
+
+:root[data-theme="dark"] .cancel-profile-btn:hover {
+    background: #475569;
+}

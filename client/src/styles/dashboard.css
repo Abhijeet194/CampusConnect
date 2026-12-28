@@ -138,3 +138,28 @@
   position: relative;
   top: 6px;
 }
+
+/* Dark Mode - Shared Dashboard Layout */
+:root[data-theme="dark"] .dashboard-layout {
+    background: #161b22;
+}
+
+:root[data-theme="dark"] .dashboard-main {
+    background: #161b22;
+    color: #d1d5db;
+}
+
+:root[data-theme="dark"] .dashboard-header h1,
+:root[data-theme="dark"] .dashboard-card h3 {
+    color: #f3f4f6;
+}
+
+:root[data-theme="dark"] .dashboard-user,
+:root[data-theme="dark"] .dashboard-card p {
+    color: #9ca3af;
+}
+
+:root[data-theme="dark"] .dashboard-card {
+    background: #21262d;
+    color: #d1d5db;
+}

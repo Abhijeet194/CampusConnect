@@ -4,6 +4,14 @@ import "../styles/sidebar.css";
 
 function Sidebar() {
     const user = JSON.parse(sessionStorage.getItem("user") || "{}");
+    const [theme, setTheme] = useState(
+    localStorage.getItem("campusconnect-theme") || "light"
+);
+
+useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("campusconnect-theme", theme);
+}, [theme]);
     const [hasMarketplaceNotification, setHasMarketplaceNotification] = useState(false);
     const location = useLocation();
     const [hasLostFoundNotification, setHasLostFoundNotification] = useState(false);
@@ -135,6 +143,12 @@ function Sidebar() {
                     <NavLink to="/admin">Admin Dashboard</NavLink>
                 )}
             </nav>
+            <button
+    className="theme-toggle-btn"
+    onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+>
+    {theme === "light" ? "🌙 Dark Mode" : "☀️ Light Mode"}
+</button>
         </aside>
     );
 }

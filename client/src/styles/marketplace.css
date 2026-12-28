@@ -1022,6 +1022,209 @@
     padding-top: 15px;
 }
 
+/* =================================
+   Dark Mode - Marketplace
+================================= */
+
+/* Main layout */
+:root[data-theme="dark"] .marketplace-layout {
+    background: #161b22;
+}
+
+:root[data-theme="dark"] .marketplace-main {
+    background: #161b22;
+    color: #d1d5db;
+}
+
+/* Main headings */
+:root[data-theme="dark"] .marketplace-header h1,
+:root[data-theme="dark"] .marketplace-container h1,
+:root[data-theme="dark"] .marketplace-container h1.my-listings-title,
+:root[data-theme="dark"] .my-listings-header .my-listings-title,
+:root[data-theme="dark"] .marketplace-content h2,
+:root[data-theme="dark"] .marketplace-content h2.explore-listings-title,
+:root[data-theme="dark"] .marketplace-section h2,
+:root[data-theme="dark"] .requests-heading h2 {
+    color: #f3f4f6;
+}
+
+/* Descriptions and secondary text */
+:root[data-theme="dark"] .marketplace-header p,
+:root[data-theme="dark"] .marketplace-content > div:first-child p,
+:root[data-theme="dark"] .requests-heading p,
+:root[data-theme="dark"] .listing-details > p,
+:root[data-theme="dark"] .listing-footer,
+:root[data-theme="dark"] .request-renter,
+:root[data-theme="dark"] .request-details p {
+    color: #9ca3af;
+}
+
+/* Search and filter */
+:root[data-theme="dark"] .marketplace-toolbar input,
+:root[data-theme="dark"] .marketplace-tabs button {
+    background: #21262d;
+    color: #f3f4f6;
+    border-color: #475569;
+}
+
+:root[data-theme="dark"] .marketplace-tabs button:not(.active) {
+    color: #d1d5db;
+}
+
+/* Empty state */
+:root[data-theme="dark"] .marketplace-empty,
+:root[data-theme="dark"] .empty-requests {
+    background: #21262d;
+    border-color: #30363d;
+    color: #d1d5db;
+}
+
+:root[data-theme="dark"] .marketplace-empty h3 {
+    color: #f3f4f6;
+}
+
+:root[data-theme="dark"] .marketplace-empty p {
+    color: #9ca3af;
+}
+
+/* Listing cards */
+:root[data-theme="dark"] .listing-card {
+    background: #21262d;
+    border-color: #30363d;
+    color: #d1d5db;
+}
+
+:root[data-theme="dark"] .listing-details h3,
+:root[data-theme="dark"] .listing-details h2 {
+    color: #f3f4f6;
+}
+
+:root[data-theme="dark"] .listing-footer {
+    border-color: #30363d;
+}
+
+:root[data-theme="dark"] .listing-image-placeholder {
+    background: #30363d;
+    color: #d1d5db;
+}
+
+/* My Listings and notification button */
+:root[data-theme="dark"] .my-listings-btn {
+    background: #21262d;
+    color: #93c5fd;
+    border-color: #3b82f6;
+}
+
+:root[data-theme="dark"] .my-listings-btn:hover {
+    background: #2563eb;
+    color: white;
+}
+
+/* Add Listing modal */
+:root[data-theme="dark"] .listing-modal {
+    background: #21262d;
+    color: #d1d5db;
+}
+
+:root[data-theme="dark"] .listing-modal-header h2,
+:root[data-theme="dark"] .listing-modal .listing-modal-title,
+:root[data-theme="dark"] .rental-request-form h3 {
+    color: #f3f4f6;
+}
+
+:root[data-theme="dark"] .listing-modal > p {
+    color: #9ca3af;
+}
+
+:root[data-theme="dark"] .listing-modal form label,
+:root[data-theme="dark"] .rental-request-form label {
+    color: #d1d5db;
+}
+
+/* Modal and rental form controls */
+:root[data-theme="dark"] .listing-modal form input,
+:root[data-theme="dark"] .listing-modal form textarea,
+:root[data-theme="dark"] .listing-modal form select,
+:root[data-theme="dark"] .rental-request-form input,
+:root[data-theme="dark"] .rental-request-form textarea {
+    background: #161b22;
+    color: #f3f4f6;
+    border-color: #475569;
+}
+
+:root[data-theme="dark"] .listing-modal form input::placeholder,
+:root[data-theme="dark"] .listing-modal form textarea::placeholder,
+:root[data-theme="dark"] .rental-request-form input::placeholder,
+:root[data-theme="dark"] .rental-request-form textarea::placeholder {
+    color: #9ca3af;
+}
+
+:root[data-theme="dark"] .listing-modal-actions button:first-child {
+    background: #30363d;
+    color: #f3f4f6;
+}
+
+/* Rental request form */
+:root[data-theme="dark"] .rental-request-form {
+    border-color: #30363d;
+}
+
+/* Incoming request cards */
+:root[data-theme="dark"] .incoming-request-card {
+    background: #21262d;
+    border-color: #30363d;
+    color: #d1d5db;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-theme="dark"] .request-card-top h3 {
+    color: #f3f4f6;
+}
+
+:root[data-theme="dark"] .request-details {
+    border-color: #30363d;
+}
+
+:root[data-theme="dark"] .request-details p {
+    color: #9ca3af;
+}
+
+:root[data-theme="dark"] .request-details strong {
+    color: #d1d5db;
+}
+
+/* History modal */
+:root[data-theme="dark"] .history-modal {
+    background: #21262d;
+    color: #d1d5db;
+}
+
+:root[data-theme="dark"] .history-modal-header h2 {
+    color: #f3f4f6;
+}
+
+:root[data-theme="dark"] .history-close-btn {
+    color: #f3f4f6;
+}
+
+/* Listing category badge */
+:root[data-theme="dark"] .listing-category {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+/* Request count */
+:root[data-theme="dark"] .request-count {
+    background: #422006;
+    color: #fdba74;
+}
+
+/* Modal image placeholder */
+:root[data-theme="dark"] .listing-modal .listing-image-placeholder {
+    background: #30363d;
+    color: #d1d5db;
+}
+
 
 
 

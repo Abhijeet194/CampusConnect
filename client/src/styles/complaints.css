@@ -155,3 +155,40 @@
         padding: 18px;
     }
 }
+
+/* Dark Mode - Complaints */
+:root[data-theme="dark"] .complaints-container h1,
+:root[data-theme="dark"] .complaint-form-card h2,
+:root[data-theme="dark"] .complaint-list h2 {
+    color: #f3f4f6;
+}
+
+:root[data-theme="dark"] .complaints-subtitle,
+:root[data-theme="dark"] .complaint-item p,
+:root[data-theme="dark"] .complaint-item small {
+    color: #9ca3af;
+}
+
+:root[data-theme="dark"] .complaint-form-card,
+:root[data-theme="dark"] .complaint-item {
+    background-color: #21262d;
+    color: #d1d5db;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-theme="dark"] .complaint-form-card label {
+    color: #d1d5db;
+}
+
+:root[data-theme="dark"] .complaint-form-card input,
+:root[data-theme="dark"] .complaint-form-card textarea,
+:root[data-theme="dark"] .complaint-form-card select {
+    background-color: #161b22;
+    color: #f3f4f6;
+    border-color: #475569;
+}
+
+:root[data-theme="dark"] .complaint-form-card input::placeholder,
+:root[data-theme="dark"] .complaint-form-card textarea::placeholder {
+    color: #9ca3af;
+}
