@@ -1,7 +1,7 @@
 
 .public-navbar {
     width: 100%;
-    min-height: 72px;
+    min-height: 58px;
     padding: 0 6%;
     display: flex;
     align-items: center;
@@ -16,27 +16,27 @@
     align-items: center;
     gap: 10px;
     color: #ffffff;
-    font-size: 23px;
+    font-size: 18px;
     font-weight: 700;
     text-decoration: none;
 }
 
 .brand-icon {
-    font-size: 27px;
+    font-size: 21px;
 }
 
 .navbar-links {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 24px;
 }
 
 .navbar-links a {
     color: #dbeafe;
-    font-size: 15px;
+    font-size: 12px;
     font-weight: 500;
     text-decoration: none;
-    padding: 9px 14px;
+    padding: 5px 11px;
     border-radius: 6px;
     transition: 0.2s ease;
 }

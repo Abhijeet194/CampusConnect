@@ -9,8 +9,8 @@
 .auth-card {
   background: white;
   width: 100%;
-  max-width: 520px;
-  padding: 35px;
+  max-width: 420px;
+  padding: 24px;
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
@@ -18,28 +18,31 @@
 .auth-card h1 {
   text-align: center;
   color: #2563eb;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
+  font-size: 42px;
 }
 
 .auth-card h2 {
   text-align: center;
-  margin-bottom: 25px;
+  margin-bottom: 12px;
   color: lightslategrey;
+  font-size: 18px;
 }
 
 .auth-card form {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 10px;
 }
 
 .auth-card input,
 .auth-card select {
   width: 100%;
-  padding: 12px;
+  padding: 9px;
   border: 1px solid #cbd5e1;
   border-radius: 7px;
   outline: none;
+  font-size: 14px;
 }
 
 .auth-card input:focus,
@@ -48,12 +51,13 @@
 }
 
 .auth-card button {
-  padding: 12px;
+  padding: 8px;
   background: #2563eb;
   color: white;
   border: none;
   border-radius: 7px;
   font-weight: bold;
+  font-size: 13px;
 }
 
 .auth-card button:hover {
@@ -67,7 +71,8 @@
 
 .auth-card p {
   text-align: center;
-  margin-top: 58px;
+  margin-top: 25px;
+  font-size: 14px;
 }
 
 .auth-card a {
@@ -77,5 +82,5 @@
 
 .auth-message {
   color: #dc2626;
-  font-size: 14px;
+  font-size: 13px;
 }

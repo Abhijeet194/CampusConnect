@@ -1,19 +1,18 @@
 /* Edit Profile Page */
 
 .edit-profile-card {
-    max-width: 450px;
-    margin: 30px auto;
-    padding: 30px;
-    height: 500px;
+    max-width: 350px;
+    margin: 24px auto;
+    height: 410px;
     background: white;
-    padding: 25px;
+    padding: 18px;
     border-radius: 12px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
 
 }
 
 .dashboard-header h1 {
-    font-size: 35px;
+    font-size: 28px;
     color: lightslategray;
     margin-bottom: 10px;
 }
@@ -21,26 +20,27 @@
 .edit-profile-form {
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 13px;
 }
 
 .edit-profile-form div {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 5px;
 }
 
 .edit-profile-form label {
     font-weight: 600;
     color: #333;
+    font-size: 15px;
 }
 
 .edit-profile-form input {
     width: 100%;
-    padding: 12px 14px;
+    padding: 8px 10px;
     border: 1px solid #d1d5db;
     border-radius: 7px;
-    font-size: 15px;
+    font-size: 12px;
     box-sizing: border-box;
 }
 
@@ -58,15 +58,15 @@
 
 .edit-profile-actions {
     display: flex;
-    gap: 14px;
+    gap: 10px;
     margin-top: 8px;
 }
 
 .edit-profile-actions button {
-    padding: 11px 22px;
+    padding: 8px 15px;
     border: none;
     border-radius: 7px;
-    font-size: 14px;
+    font-size: 11px;
     font-weight: 600;
     cursor: pointer;
 }
@@ -138,4 +138,8 @@
 
 :root[data-theme="dark"] .cancel-profile-btn:hover {
     background: #475569;
+}
+
+.dashboard-header p {
+    font-size: 15px;
 }
