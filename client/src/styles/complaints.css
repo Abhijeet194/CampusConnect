@@ -28,7 +28,7 @@
 }
 
 .complaints-subtitle {
-    color: #64748b;
+    color: #475569;
     margin-bottom: 20px;
     text-align: center;
     font-size: 13px;
@@ -68,7 +68,7 @@
 
 .complaint-form-card label {
     font-weight: 600;
-    color: #334155;
+    color: #1e293b;
     font-size: 13px;
 }
 
@@ -132,13 +132,14 @@
 }
 
 .complaint-item h3 {
+    color:#21262d;
     margin-bottom: 8px;
     font-size: 16px;
     margin-top: 6px;
 }
 
 .complaint-item p {
-    color: #64748b;
+    color: #334155;
     margin-bottom: 5px;
     font-size: 14px;
 }
@@ -169,7 +170,7 @@
 
 .complaint-item small {
     display: block;
-    color: #94a3b8;
+    color: #475569;
     margin-top: 5px;
     font-size: 12px;
     margin-bottom: 5px;

@@ -1,66 +1,71 @@
+
 .events-page {
-    max-width: 1250px;
+    max-width: 1000px;
     margin: auto;
-    padding: 35px;
+    padding: 25px;
 }
 
 .events-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 30px;
+    gap: 12px;
+    margin-bottom: 22px;
 }
 
 .events-header h1 {
-    color:#475569;
-    font-size: 28px;
-    margin-bottom: 8px;
-    margin-top: -10px;
+    color: #475569;
+    font-size: 24px;
+    margin-bottom: 6px;
+    margin-top: -8px;
 }
 
 .events-header p {
     color: #64748b;
+    font-size: 13px;
 }
 
 .events-section {
     background: white;
-    padding: 25px;
-    border-radius: 12px;
-    margin-bottom: 25px;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-    width: 90%;          
-    max-width: 700px;   
-    margin: 0 auto 25px auto;
+    width: 90%;
+    max-width: 560px;
+    margin: 0 auto 20px auto;
+    box-sizing: border-box;
 }
 
 .events-section h2 {
     text-align: center;
-    font-size: 21px;
-    margin-bottom: 25px;
+    font-size: 18px;
+    margin-bottom: 18px;
     color: #64748b;
 }
 
 .event-form {
-    max-width: 650px;
+    max-width: 520px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 9px;
 }
 
 .event-form label {
     font-weight: 600;
-    font-size: 14px;
+    font-size: 12px;
 }
 
 .event-form input,
 .event-form select,
 .event-form textarea {
     width: 100%;
-    padding: 12px;
+    padding: 9px;
     border: 1px solid #cbd5e1;
     border-radius: 7px;
     outline: none;
+    box-sizing: border-box;
+    font-size: 12px;
 }
 
 .event-form input:focus,
@@ -70,7 +75,7 @@
 }
 
 .event-form textarea {
-    min-height: 100px;
+    min-height: 80px;
     resize: vertical;
 }
 
@@ -78,10 +83,11 @@
     background: #1e40af;
     color: white;
     border: none;
-    padding: 13px;
+    padding: 10px;
     border-radius: 7px;
     font-weight: 600;
-    margin-top: 10px;
+    font-size: 12px;
+    margin-top: 6px;
 }
 
 .event-form button:hover {
@@ -90,52 +96,59 @@
 
 .events-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
 }
 
 .event-card {
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 22px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-height: 180px;
 }
 
 .event-category {
     display: inline-block;
     background: #dbeafe;
     color: #1d4ed8;
-    padding: 5px 11px;
+    padding: 4px 9px;
     border-radius: 20px;
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 600;
+    align-self: flex-start;
 }
 
 .event-card h3 {
-    margin: 14px 0 10px;
-    font-size: 19px;
+    margin: 9px 0 6px;
+    font-size: 15px;
 }
 
 .event-card p {
-    color: #64748b;
-    font-size: 14px;
-    line-height: 1.6;
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.5;
 }
 
 .event-details {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-top: 18px;
-    font-size: 13px;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: 11px;
     color: #475569;
 }
 
 .event-message {
     background: #dcfce7;
     color: #166534;
-    padding: 13px;
+    padding: 10px;
     border-radius: 7px;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
+    font-size: 12px;
 }
 
 @media (max-width: 600px) {
@@ -147,44 +160,42 @@
         flex-direction: column;
         align-items: flex-start;
     }
+
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Dark Mode - Campus Events */
 
-/* Main section */
 :root[data-theme="dark"] .events-section {
     background: #21262d;
     color: #d1d5db;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
 }
 
-/* Headings */
 :root[data-theme="dark"] .events-header h1,
 :root[data-theme="dark"] .events-section h2,
 :root[data-theme="dark"] .event-card h3 {
     color: #f3f4f6;
 }
 
-/* Descriptions and details */
 :root[data-theme="dark"] .events-header p,
 :root[data-theme="dark"] .event-card p,
 :root[data-theme="dark"] .event-details {
     color: #9ca3af;
 }
 
-/* Event cards */
 :root[data-theme="dark"] .event-card {
     background: #21262d;
-    border-color: #30363d;
+    border-color: #475569;
     color: #d1d5db;
 }
 
-/* Form labels */
 :root[data-theme="dark"] .event-form label {
     color: #d1d5db;
 }
 
-/* Form controls */
 :root[data-theme="dark"] .event-form input,
 :root[data-theme="dark"] .event-form select,
 :root[data-theme="dark"] .event-form textarea {
@@ -193,13 +204,11 @@
     border-color: #475569;
 }
 
-/* Placeholders */
 :root[data-theme="dark"] .event-form input::placeholder,
 :root[data-theme="dark"] .event-form textarea::placeholder {
     color: #9ca3af;
 }
 
-/* Event category badge */
 :root[data-theme="dark"] .event-category {
     background: #1e3a5f;
     color: #93c5fd;
