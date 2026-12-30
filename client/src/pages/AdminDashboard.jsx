@@ -157,7 +157,11 @@ function AdminDashboard() {
                                 <p>{complaint.description}</p>
                                 <p>Category: {complaint.category}</p>
                                 <p>Reported by: {complaint.users?.full_name}</p>
-                                <strong>Status: {complaint.status}</strong>
+                                <strong>
+    Status: <span className={`status-${complaint.status.toLowerCase().replace(" ", "-")}`}>
+        {complaint.status}
+    </span>
+</strong>
                             </div>
 
                             <select
