@@ -198,14 +198,20 @@
 }
 
 .incoming-requests-header h1 {
-    font-size: 40px;
+    font-size: 30px;
     color: rgba(50, 50, 90, 0.90);
     margin-top: 0;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
+}
+
+.incoming-purchasebackbtn {
+    padding: 0px 1px;
+    font-size: 13px;
 }
 
 .incoming-requests-header p {
     margin-top: 0;
+    font-size: 15px;
 }
 
 .incoming-rental-header {
@@ -216,14 +222,15 @@
 }
 
 .incoming-rental-header h1 {
-    font-size: 40px;
+    font-size: 30px;
     color: rgba(50, 50, 90, 0.90);
     margin-top: 0;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
 }
 
 .incoming-rental-header p {
     margin-top: 0;
+    font-size: 15px;
 }
 
 .incoming-request-title {
@@ -254,4 +261,73 @@
         display: inline-block;
         margin: 10px 0 20px;
     }
+}
+
+/* Compact Incoming Purchase Request Cards */
+
+.marketplace-container .incoming-requests-list {
+    grid-template-columns: repeat(auto-fill, 240px);
+    gap: 15px;
+}
+
+.marketplace-container .incoming-request-card {
+    width: 240px;
+    min-width: 240px;
+    max-width: 240px;
+    padding: 11px;
+    border-radius: 9px;
+    box-sizing: border-box;
+    margin-left: 5px;
+}
+
+.marketplace-container .incoming-request-card .listing-image {
+    height: 124px;
+    border-radius: 6px;
+    margin: -12px -11px 6px;
+    width: calc(100% + 22px);
+    object-fit: cover;
+    box-sizing: border-box;
+    padding: 0;
+    display: block;
+}
+
+.incoming-request-card .request-card-top h3 {
+    font-size: 13px;
+    line-height: 17px;
+    height: 25px;
+}
+
+.incoming-request-card .request-status {
+    font-size: 9px;
+    padding: 3px 6px;
+}
+
+.incoming-request-card .incoming-request-price {
+    font-size: 17px !important;
+    margin-bottom: 9px !important;
+}
+
+.incoming-request-card .request-renter {
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.incoming-request-card .request-details {
+    padding-top: 7px;
+}
+
+.incoming-request-card .request-details p {
+    font-size: 10px;
+    gap: 3px;
+    margin: 4px 0;
+}
+
+.incoming-request-card .request-actions {
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.incoming-request-card .request-actions button {
+    padding: 4px;
+    font-size: 14px;
 }

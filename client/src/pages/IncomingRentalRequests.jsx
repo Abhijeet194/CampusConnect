@@ -124,7 +124,7 @@ function IncomingRentalRequests() {
 
     return (
         <div className="marketplace-container">
-            <button onClick={() => navigate("/my-listings")}>
+            <button className="incoming-purchasebackbtn" onClick={() => navigate("/my-listings")}>
                 ← Back to My Listings
             </button>
 

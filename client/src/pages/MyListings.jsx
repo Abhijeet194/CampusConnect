@@ -206,7 +206,7 @@ const handlePermanentDelete = async (listingId) => {
 
     return (
         <div className="marketplace-container">
-            <button className="mylisting-backbtn" onClick={() => navigate("/marketplace")}>
+            <button className="mylistingbackbtn"  onClick={() => navigate("/marketplace")}>
                 ← Back to Marketplace
             </button>
 

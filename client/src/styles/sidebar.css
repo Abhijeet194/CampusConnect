@@ -17,12 +17,12 @@
 .theme-toggle-btn {
     width: calc(100% - 30px);
     margin: 20px 15px;
-    padding: 11px 14px;
+    padding: 6px 14px;
     border: 1px solid #d1d5db;
     border-radius: 8px;
     background: #f3f4f6;
     color: #333;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     text-align: left;
@@ -33,7 +33,6 @@
     background: #e5e7eb;
 }
 
-/* Keep Sidebar Fixed While Scrolling */
 .sidebar {
     position: sticky;
     top: 0;
@@ -47,12 +46,10 @@
     border-right: 1px solid #000;
 }
 
-/* Keep Dark Mode Button at Bottom */
 .sidebar .theme-toggle-btn {
     margin-top: auto;
 }
 
-/* Preserve Original Sidebar Colors in Dark Mode */
 :root[data-theme="dark"] .sidebar {
     background-color: #161b22 !important;
     border-color: #30363d;

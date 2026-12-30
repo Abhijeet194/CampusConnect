@@ -22,21 +22,18 @@
 .marketplace-layout .sidebar nav {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 10px;
 }
 
-.marketplace-layout .sidebar nav a {
-    color: #cbd5e1;
-    text-decoration: none;
-    padding: 9px;
-    border-radius: 6px;
-    font-size: 13px;
-}
-
+.marketplace-layout .sidebar nav a,
 .marketplace-layout .sidebar nav a:hover,
 .marketplace-layout .sidebar nav a.active {
-    background: #2563eb;
-    color: white;
+    padding: 10px;
+    font-size: 13px;
+    min-height: 38px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    transform: none;
 }
 
 .marketplace-main {
@@ -249,7 +246,7 @@
 
 .marketplace-grid:not(.my-listings-grid) .listing-card {
     width: 240px;
-    height: 315px;
+    height: 310px;
     align-self: start;
     box-sizing: border-box;
 }
@@ -387,7 +384,7 @@
     display: flex;
     justify-content: space-between;
     gap: 8px;
-    padding-top: 10px;
+    padding-top: 8px;
     border-top: 1px solid #e2e8f0;
     color: #64748b;
     font-size: 10px;
@@ -487,6 +484,8 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
+    padding: 0px 10px;
+    font-size: 13px;
 }
 
 .notification-badge {
@@ -1366,10 +1365,37 @@
     box-sizing: border-box;
 }
 
-.mylisting-backbtn {
-    padding: 2px 5px;
-    font-size: 15px;
-    
+.mylistingbackbtn{
+    padding: 0px 1px;
+    font-size: 13px;
+}
+
+.history-modal .my-purchase-request-card .request-card-top h3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    line-height: 17px;
+    height: 34px;
+    overflow-wrap: break-word;
+}
+
+.history-modal .my-rental-request-card .request-card-top h3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    line-height: 17px;
+    height: 34px;
+    overflow-wrap: break-word;
 }
 
 
