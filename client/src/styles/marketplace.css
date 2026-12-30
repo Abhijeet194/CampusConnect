@@ -1398,5 +1398,13 @@
     overflow-wrap: break-word;
 }
 
+@media (max-width: 700px) {
+    .marketplace-layout .sidebar {
+        padding: 20px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
 
 
