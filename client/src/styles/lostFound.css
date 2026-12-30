@@ -224,22 +224,6 @@
     font-size: 12px;
 }
 
-@media (max-width: 600px) {
-    .lost-found-page {
-        padding: 18px;
-    }
-
-    .lost-found-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .my-report-card {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-}
-
 .delete-report-btn {
     background-color: #dc2626;
     color: white;
@@ -353,9 +337,27 @@
 }
 
 @media (max-width: 600px) {
-    .lost-found-page .back-link {
+    .lost-found-page {
+        padding: 18px;
+    }
+
+    .lost-found-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .my-report-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .lost-found-page .lost-found-header .back-link {
         position: static;
         display: inline-block;
-        margin: 15px 0 20px;
+        align-self: flex-end;
+        margin: 0 0 15px;
+        font-size: 12px;
+        padding: 8px 12px;
+        line-height: 1.2;
     }
 }

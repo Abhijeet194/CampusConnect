@@ -188,7 +188,11 @@
     .complaints-container .back-link {
         position: static;
         display: inline-block;
-        margin: 15px 0 20px;
+        align-self: flex-end;
+        margin: 0 0 15px;
+        font-size: 12px;
+        padding: 8px 12px;
+        line-height: 1.2;
     }
 }
 
